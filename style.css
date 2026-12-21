@@ -1,0 +1,296 @@
+css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #f4f6f9;
+    color: #1a1a1a;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #144272;
+    color: #ffffff;
+    padding: 16px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Main Wrapper */
+.main-wrapper {
+    max-width: 960px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* Motivational Quote Banner */
+.quote-banner {
+    background: linear-gradient(135deg, #144272 0%, #1b5ec2 100%);
+    color: #ffffff;
+    border-bottom: 5px solid #28a745;
+    padding: 36px 30px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.banner-logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 3px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hindi-motto {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #ffdf6b;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.english-quote {
+    max-width: 720px;
+    margin: 0 auto 14px auto;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: #f8fafc;
+}
+
+.banner-subtext {
+    display: inline-block;
+    font-size: 0.85rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #cde0f5;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 10px;
+}
+
+/* Bottom Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.info-card {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    padding: 24px 20px;
+}
+
+.center-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-card h2 {
+    font-size: 1.25rem;
+    font-weight: normal;
+    margin-bottom: 18px;
+    color: #111;
+}
+
+.pill-btn {
+    display: inline-block;
+    background-color: #144272;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 0.88rem;
+    transition: background-color 0.2s;
+}
+
+.pill-btn:hover {
+    background-color: #0f3257;
+}
+
+.side-card h3 {
+    font-size: 1.15rem;
+    font-weight: normal;
+    color: #144272;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.side-card p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .quote-banner {
+        padding: 28px 18px;
+    }
+    .hindi-motto {
+        font-size: 1.2rem;
+    }
+    .english-quote {
+        font-size: 1rem;
+    }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Active Navbar Link */
+.nav-links a.active-link {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Sub-page Header */
+.page-header {
+    background: linear-gradient(135deg, #144272 0%, #1b5ec2 100%);
+    color: #ffffff;
+    border-bottom: 5px solid #28a745;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    font-size: 0.95rem;
+    color: #dce9f9;
+}
+
+.page-header .pill-btn {
+    background-color: #ffffff;
+    color: #144272;
+    font-weight: bold;
+}
+
+.page-header .pill-btn:hover {
+    background-color: #eef3f9;
+}
+
+.section-spacer {
+    margin-bottom: 20px;
+}
+
+.section-title, .card-heading {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: #144272;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+/* Profile Data Table */
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.profile-table th,
+.profile-table td {
+    border: 1px solid #e2e8f0;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.profile-table th {
+    background-color: #f8fafc;
+    color: #144272;
+    width: 22%;
+}
+
+.profile-table td {
+    width: 28%;
+    color: #222;
+}
+
+.detail-list {
+    list-style: none;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #333;
+}
+
+.card-body-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .profile-table, .profile-table tbody, .profile-table tr, .profile-table th, .profile-table td {
+        display: block;
+        width: 100%;
+    }
+}

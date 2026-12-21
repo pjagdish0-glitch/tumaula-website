@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Panchayat Tumaula - Mathura, Uttar Pradesh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="images/logo.png" alt="Gram Panchayat Tumaula Logo" class="nav-logo">
+                GRAM PANCHAYAT TUMAULA
+            </a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="profile.html">Gram Panchayats</a>
+                <a href="#">Pradhan</a>
+                <a href="#">GP Services</a>
+                <a href="#">Panchayat News</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact Us</a>
+                <a href="#">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+        
+        <!-- Motivational Quote Banner -->
+        <section class="quote-banner">
+            <img src="images/logo.png" alt="ग्राम पंचायत तुमौला, मथुरा, उत्तर प्रदेश" class="banner-logo">
+            <p class="hindi-motto">“स्वच्छ, स्वस्थ और समृद्ध तुमौला — हम सबका संकल्प, हमारा गौरव।”</p>
+            <blockquote class="english-quote">
+                “When every citizen unites with pride and purpose, a village becomes healthy in spirit, wealthy in opportunity, and beautiful in every corner.”
+            </blockquote>
+            <span class="banner-subtext">Gram Panchayat Tumaula • Chhata, Mathura, Uttar Pradesh</span>
+        </section>
+
+        <!-- Bottom 3-Column Section -->
+        <section class="cards-grid">
+            <!-- Column 1 -->
+            <div class="info-card center-card">
+                <h2>Gram Panchayat Portal</h2>
+                <a href="profile.html" class="pill-btn">Gram Panchayat Profile</a>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="info-card center-card">
+                <h2>Our Gram Panchayat</h2>
+                <a href="#" class="pill-btn">Pradhan Profile</a>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="info-card side-card">
+                <h3>Tumaula Panchayat Portal</h3>
+                <p>Improving the flow of E-Gram Panchayat Information and E-Pradhan services in Chhata, Mathura.</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
