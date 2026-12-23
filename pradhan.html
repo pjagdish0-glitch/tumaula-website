@@ -1,10 +1,65 @@
+cat << 'EOF' > pradhan.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pradhan Profile - Yogesh Kumar | Gram Panchayat Tumaula</title>
+    <title>Pradhan Profile & Roll of Honour | Gram Panchayat Tumaula</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .pradhan-badge {
+            display: inline-block;
+            background-color: #2c5e3b;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .tenure-table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .tenure-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.98rem;
+        }
+        .tenure-table th {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+        .tenure-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tenure-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .tenure-table tr.current-row {
+            background-color: #eef7f0;
+            font-weight: 600;
+        }
+        .status-active {
+            background-color: #2c5e3b;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        .status-past {
+            background-color: #e2e8f0;
+            color: #475569;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
 </head>
 <body>
 
@@ -31,14 +86,16 @@
     <!-- Main Content Container -->
     <main class="main-wrapper">
         
-        <section class="info-card" style="max-width: 800px; margin: 30px auto; padding: 30px; text-align: center;">
+        <!-- Current Gram Pradhan Card -->
+        <section class="info-card" style="max-width: 850px; margin: 30px auto; padding: 30px; text-align: center;">
+            <span class="pradhan-badge">Current Gram Pradhan (2022 – Present)</span>
             <h2>Gram Pradhan Profile</h2>
             
-            <!-- Save Yogesh Kumar's photo as images/pradhan.jpg -->
             <img src="images/pradhan.jpg" alt="Gram Pradhan Yogesh Kumar" style="width: 170px; height: 170px; border-radius: 50%; object-fit: cover; margin: 20px auto; display: block; border: 3px solid #2c5e3b;">
             
             <h3>Yogesh Kumar</h3>
             <p style="margin: 8px 0;"><strong>Designation:</strong> Gram Pradhan</p>
+            <p style="margin: 8px 0;"><strong>Tenure:</strong> 2022 – Present</p>
             <p style="margin: 8px 0;"><strong>Gram Panchayat:</strong> Tumaula, Block Chhata, Mathura (U.P.)</p>
             <p style="margin: 8px 0;"><strong>Mobile Number:</strong> <a href="tel:+917017702920" style="color: inherit; text-decoration: underline;">+91-7017702920</a></p>
             
@@ -50,7 +107,83 @@
             </p>
         </section>
 
+        <!-- Roll of Honour: All Gram Pradhans & Tenure -->
+        <section class="info-card" style="max-width: 850px; margin: 30px auto; padding: 30px;">
+            <h2 style="text-align: center; margin-bottom: 8px;">Roll of Honour — Gram Pradhans of Tumaula</h2>
+            <p style="text-align: center; color: #555; margin-bottom: 20px;">Complete list of Gram Pradhans and their tenures since 1951</p>
+            
+            <div class="tenure-table-wrapper">
+                <table class="tenure-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Name of Gram Pradhan</th>
+                            <th>Tenure</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="current-row">
+                            <td>1</td>
+                            <td>Shri Yogesh Kumar</td>
+                            <td>2022 – Present</td>
+                            <td><span class="status-active">Current</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Shri Sunder Singh</td>
+                            <td>2016 – 2021</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Shri Hari Singh</td>
+                            <td>2010 – 2015</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Shri Sumer Singh</td>
+                            <td>2005 – 2010</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Shri Inderjeet</td>
+                            <td>2000 – 2005</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Shri Jugan Singh</td>
+                            <td>1995 – 2000</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Shri Ram Swaroop</td>
+                            <td>1973 – 1995</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Shri Puran Singh</td>
+                            <td>1956 – 1973</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Shri Sunder Lal</td>
+                            <td>1951 – 1956</td>
+                            <td><span class="status-past">Former</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 
 </body>
 </html>
+EOF
