@@ -314,3 +314,27 @@ body {
     font-size: 1.15rem;
     font-weight: 500;
 }
+
+/* Back to Home Pill Button */
+.back-home-wrapper {
+    text-align: center;
+    margin: 30px auto 45px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #163a5f;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.back-home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+}

@@ -1,0 +1,84 @@
+cat << 'EOF' > contact.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>संपर्क करें | ग्राम पंचायत तुमौला</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-card {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 35px;
+            text-align: center;
+        }
+        .contact-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .call-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #2c5e3b;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .call-btn:hover {
+            background-color: #21472d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="ग्राम पंचायत तुमौला लोगो" class="nav-logo">
+                ग्राम पंचायत तुमौला
+            </a>
+            <nav class="nav-links">
+                <a href="profile.html">ग्राम पंचायत</a>
+                <a href="pradhan.html">ग्राम प्रधान</a>
+                <a href="#">ग्राम पंचायत सेवाएं</a>
+                <a href="#">पंचायत समाचार</a>
+                <a href="#">गैलरी</a>
+                <a href="contact.html">संपर्क करें</a>
+                <a href="#">हमारे बारे में</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+        <section class="info-card contact-card">
+            <h2>संपर्क करें (Contact Us)</h2>
+            <p style="color: #555; margin-top: 6px;">ग्राम पंचायत तुमौला, विकास खंड छाता, जिला मथुरा (उत्तर प्रदेश)</p>
+
+            <div class="contact-box">
+                <img src="images/pradhan.jpg" alt="ग्राम प्रधान योगेश कुमार" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; display: block; border: 3px solid #2c5e3b;">
+                
+                <h3 style="margin-bottom: 6px;">श्री योगेश कुमार (Yogesh Kumar)</h3>
+                <p style="margin: 6px 0;"><strong>पद:</strong> ग्राम प्रधान, ग्राम पंचायत तुमौला</p>
+                <p style="margin: 6px 0; font-size: 1.1rem;">
+                    <strong>मोबाइल नंबर:</strong> 
+                    <a href="tel:+917017702920" style="color: #1e3a5f; font-weight: 600; text-decoration: underline;">+91-7017702920</a>
+                </p>
+
+                <a href="tel:+917017702920" class="call-btn">📞 अभी कॉल करें (+91-7017702920)</a>
+            </div>
+        </section>
+            <div class="back-home-wrapper"><a href="index.html" class="back-home-btn">&larr; Back to Home</a></div>
+    </main>
+
+</body>
+</html>
+EOF
