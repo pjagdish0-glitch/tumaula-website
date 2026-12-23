@@ -1,0 +1,206 @@
+cat << 'EOF' > about.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हमारे बारे में — इतिहास एवं जनसांख्यिकी | ग्राम पंचायत तुमौला</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+        }
+        .history-section {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #2d3748;
+            font-size: 1.05rem;
+        }
+        .history-section h3 {
+            color: #163a5f;
+            border-left: 4px solid #2c5e3b;
+            padding-left: 12px;
+            margin-bottom: 14px;
+            font-size: 1.3rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .stat-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-box strong {
+            display: block;
+            color: #2c5e3b;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+        .stat-box span {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        .demo-table-wrapper {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        .demo-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .demo-table th {
+            background-color: #163a5f;
+            color: #ffffff;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+        .demo-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .demo-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="ग्राम पंचायत तुमौला लोगो" class="nav-logo">
+                ग्राम पंचायत तुमौला
+            </a>
+            <nav class="nav-links">
+                <a href="profile.html">ग्राम पंचायत</a>
+                <a href="pradhan.html">ग्राम प्रधान</a>
+                <a href="#">ग्राम पंचायत सेवाएं</a>
+                <a href="#">पंचायत समाचार</a>
+                <a href="#">गैलरी</a>
+                <a href="contact.html">संपर्क करें</a>
+                <a href="about.html">हमारे बारे में</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+        <section class="info-card about-container">
+            <h2 style="text-align: center; color: #163a5f; margin-bottom: 8px;">हमारे बारे में — ग्राम पंचायत तुमौला</h2>
+            <p style="text-align: center; color: #555; margin-bottom: 28px;">ऐतिहासिक विरासत, पंचायती परंपरा और जनसांख्यिकीय विवरण</p>
+
+            <!-- 1. प्राचीन एवं ऐतिहासिक पृष्ठभूमि -->
+            <div class="history-section">
+                <h3>1. प्राचीन एवं ऐतिहासिक पृष्ठभूमि (पुराना इतिहास)</h3>
+                <p>
+                    <strong>तुमौला (Tumaula)</strong> उत्तर प्रदेश के मथुरा जिले की ऐतिहासिक <strong>छाता तहसील</strong> के अंतर्गत आने वाला एक प्राचीन और प्रतिष्ठित ग्राम है। पौराणिक और सांस्कृतिक रूप से यह क्षेत्र पवित्र <strong>ब्रज भूमि</strong> का अभिन्न अंग रहा है, जहां छाता (प्राचीन 'छत्रवन') और समीपवर्ती नंदगांव-बरसाना की लोक-संस्कृति, आपसी भाईचारा और पारंपरिक रीति-रिवाज पीढ़ियों से जीवंत हैं।
+                </p>
+                <p style="margin-top: 10px;">
+                    स्वतंत्रता प्राप्ति के पश्चात वर्ष <strong>1951</strong> में ग्राम पंचायत व्यवस्था की स्थापना के साथ ही तुमौला ने लोकतांत्रिक स्थानीय स्वशासन की शुरुआत की। प्रथम ग्राम प्रधान <strong>श्री सुंदर लाल जी (1951–1956)</strong> से लेकर आज तक गांव के बुजुर्गों और जनप्रतिनिधियों ने कृषि, पशुपालन, जल संरक्षण और सामाजिक एकता की मजबूत नींव रखी।
+                </p>
+            </div>
+
+            <!-- 2. वर्तमान स्वरूप एवं आधुनिक प्रगति -->
+            <div class="history-section">
+                <h3>2. वर्तमान स्वरूप एवं आधुनिक प्रगति</h3>
+                <p>
+                    आज ग्राम पंचायत तुमौला परंपरा और आधुनिकता के संगम के रूप में तेजी से आगे बढ़ रहा है। लगभग <strong>996.31 हेक्टेयर</strong> भौगोलिक क्षेत्रफल में फैला यह गांव कृषि प्रधान होने के साथ-साथ शिक्षा और तकनीकी क्षेत्र में भी अपनी विशिष्ट पहचान बना चुका है। गांव के 100 से अधिक युवा देश-विदेश की प्रमुख आईटी (IT) कंपनियों, सरकारी सेवाओं और विभिन्न पेशेवर क्षेत्रों में कार्यरत होकर गांव का गौरव बढ़ा रहे हैं।
+                </p>
+                <p style="margin-top: 10px;">
+                    वर्तमान ग्राम प्रधान <strong>श्री योगेश कुमार (2022 – वर्तमान)</strong> के नेतृत्व में ग्राम पंचायत में पक्की सड़कों, स्वच्छ पेयजल, डिजिटल ई-पंचायत सेवाओं, स्ट्रीट लाइट और सरकारी जनकल्याणकारी योजनाओं का लाभ प्रत्येक पात्र ग्रामीण तक पहुंचाने का निरंतर प्रयास किया जा रहा है।
+                </p>
+            </div>
+
+            <!-- 3. जनसंख्या एवं परिवारों का विवरण -->
+            <div class="history-section">
+                <h3>3. जनसंख्या एवं परिवारों का विवरण (Population &amp; Families)</h3>
+                <div class="demo-table-wrapper">
+                    <table class="demo-table">
+                        <thead>
+                            <tr>
+                                <th>विवरण (Category)</th>
+                                <th>आधिकारिक रिकॉर्ड (जनगणना 2011)</th>
+                                <th>वर्तमान अनुमान (2026)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>कुल परिवार (Families / Households)</strong></td>
+                                <td><strong>820 परिवार</strong></td>
+                                <td><strong>~1,000 – 1,052 परिवार</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>कुल जनसंख्या (Total Population)</strong></td>
+                                <td><strong>4,918</strong></td>
+                                <td><strong>~5,980 – 5,994</strong></td>
+                            </tr>
+                            <tr>
+                                <td>पुरुष जनसंख्या (Male)</td>
+                                <td>2,655</td>
+                                <td>~3,221</td>
+                            </tr>
+                            <tr>
+                                <td>महिला जनसंख्या (Female)</td>
+                                <td>2,263</td>
+                                <td>~2,773</td>
+                            </tr>
+                            <tr>
+                                <td>बच्चे (0–6 वर्ष)</td>
+                                <td>787</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>साक्षरता दर (Literacy Rate)</td>
+                                <td>68.87% (पुरुष: 83.47%, महिला: 51.81%)</td>
+                                <td>~78.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. एक नज़र में प्रशासनिक परिचय -->
+            <div class="history-section" style="margin-bottom: 0;">
+                <h3>4. प्रशासनिक परिचय</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <strong>ग्राम कोड: 123703</strong>
+                        <span>ग्राम पंचायत कोड: 77931</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>छाता, मथुरा</strong>
+                        <span>तहसील एवं विकास खंड (उ.प्र.)</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>281401 / 281403</strong>
+                        <span>पिन कोड (कोसी कलां / छाता)</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>996.31 हेक्टेयर</strong>
+                        <span>कुल भौगोलिक क्षेत्रफल</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>9 वार्ड</strong>
+                        <span>त्रिस्तरीय पंचायती राज व्यवस्था</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="back-home-wrapper"><a href="index.html" class="back-home-btn">&larr; Back to Home</a></div>
+    </main>
+
+</body>
+</html>
+EOF
