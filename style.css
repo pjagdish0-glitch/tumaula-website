@@ -294,3 +294,23 @@ body {
         width: 100%;
     }
 }
+
+/* Centered & Larger Hindi Navigation Tabs */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
