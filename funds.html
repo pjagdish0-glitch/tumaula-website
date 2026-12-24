@@ -1,13 +1,145 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .funds-box {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        .funds-box h1 {
+            color: #133c68;
+            margin-top: 0;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .funds-sub {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .gov-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 22px;
+        }
+        .gov-links span {
+            font-weight: bold;
+            color: #133c68;
+            font-size: 14px;
+        }
+        .gov-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #133c68;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .gov-btn.green {
+            background: #2e7d32;
+        }
+        .tenure-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #133c68;
+            margin-bottom: 12px;
+        }
+        .summary-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .sum-card {
+            flex: 1;
+            min-width: 220px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+        .sum-card.rec { background: #e8f5e9; border-color: #2e7d32; }
+        .sum-card.util { background: #e3f2fd; border-color: #1565c0; }
+        .sum-card.disc { background: #ffebee; border-color: #c62828; }
+        .sum-card span { font-size: 14px; color: #333; display: block; }
+        .sum-card strong { font-size: 24px; margin-top: 6px; display: block; }
+        .sum-card.disc strong { color: #c62828; }
 
+        .filter-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #eef4fb;
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+        }
+        .filter-row label {
+            font-weight: bold;
+            color: #133c68;
+            font-size: 15px;
+        }
+        .filter-row select, .filter-row button {
+            padding: 8px 14px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .filter-row button {
+            background: #133c68;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tbl-wrap {
+            overflow-x: auto;
+        }
+        .funds-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .funds-tbl th, .funds-tbl td {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+        .funds-tbl th {
+            background: #133c68;
+            color: #fff;
+        }
+        .funds-tbl tr:nth-child(even) {
+            background: #f9fbfd;
+        }
+        .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+        .badge-info { background: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+        .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+    </style>
 </head>
 <body>
-<header class="navbar">
+
+    <!-- Top Navigation Bar (Exact match with index.html) -->
+    <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand">
                 <img src="images/logo.png" alt="Gram Panchayat Tumaula Logo" class="nav-logo">
@@ -17,214 +149,225 @@
                 <a href="profile.html">ग्राम पंचायत</a>
                 <a href="pradhan.html">ग्राम प्रधान</a>
                 <a href="services.html">ग्राम पंचायत सेवाएं</a>
- <a href="funds.html" class="active">विकास कार्य एवं बजट</a>
-                <a href="#">पंचायत समाचार</a>
+                <a href="funds.html" class="active">विकास कार्य एवं बजट</a>
+                <a href="news.html">पंचायत समाचार</a>
                 <a href="#">गैलरी</a>
                 <a href="contact.html">संपर्क करें</a>
                 <a href="about.html">हमारे बारे में</a>
             </nav>
         </div>
     </header>
-<style>
-  .fc { max-width: 1150px; margin: 25px auto; padding: 22px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-family: Arial, sans-serif; color: #222; }
-  .fc h1 { color: #133c68; margin: 0 0 8px; font-size: 23px; }
-  .gov-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; margin: 14px 0 20px; }
-  .gov-btn { padding: 7px 13px; background: #133c68; color: #fff !important; text-decoration: none; border-radius: 5px; font-size: 13px; font-weight: bold; }
-  .gov-btn.g { background: #2e7d32; }
-  .s-grid { display: flex; gap: 15px; margin: 12px 0 22px; flex-wrap: wrap; }
-  .s-card { flex: 1; min-width: 210px; padding: 15px 18px; border-radius: 8px; border-left: 5px solid; }
-  .s-card.r { background: #e8f5e9; border-color: #2e7d32; }
-  .s-card.u { background: #e3f2fd; border-color: #1565c0; }
-  .s-card.d { background: #ffebee; border-color: #c62828; }
-  .s-card strong { font-size: 22px; display: block; margin-top: 6px; }
-  .f-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; background: #eef4fb; padding: 14px; border-radius: 8px; }
-  .f-bar select, .f-bar button { padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 14px; }
-  .f-bar button { background: #133c68; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-  .ftbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .ftbl th, .ftbl td { padding: 11px 12px; border: 1px solid #ddd; text-align: left; }
-  .ftbl th { background: #133c68; color: #fff; }
-  .ftbl tr:nth-child(even) { background: #f9fbfd; }
-</style>
-<div class="fc">
-  <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण</h1>
-  <div class="gov-bar">
-    <strong>सरकारी पोर्टल पर सीधे जांचें:</strong>
-    <a class="gov-btn g" href="https://egramswaraj.gov.in" target="_blank">eGramSwaraj पोर्टल ↗</a>
-    <a class="gov-btn" href="https://nregastrep.nic.in" target="_blank">मनरेगा (MGNREGA MIS) ↗</a>
-    <a class="gov-btn" href="https://up.nic.in" target="_blank">पंचायती राज उ.प्र. ↗</a>
-  </div>
-  <strong id="t-title" style="color:#133c68;font-size:16px;">संपूर्ण कार्यकाल योग (1995 – वर्तमान):</strong>
-  <div class="s-grid">
-    <div class="s-card r"><span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल)</span><strong id="t-rec">₹0</strong></div>
-    <div class="s-card u"><span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल)</span><strong id="t-util">₹0</strong></div>
-    <div class="s-card d"><span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल)</span><strong id="t-disc" style="color:#c62828;">₹0</strong></div>
-  </div>
-  <div class="f-bar">
-    <label><strong>ग्राम प्रधान:</strong></label>
-    <select id="pSel"></select>
-    <label><strong>वित्तीय वर्ष:</strong></label>
-    <select id="ySel"></select>
-    <button type="button" id="rBtn">सभी दिखाएं (Reset)</button>
-  </div>
-  <div style="overflow-x:auto;">
-    <table class="ftbl">
-      <thead><tr><th>ग्राम प्रधान</th><th>वर्ष एवं योजना</th><th>विकास कार्य</th><th>प्राप्त राशि</th><th>व्यय राशि</th><th>विसंगति</th><th>सरकारी लिंक</th></tr></thead>
-      <tbody id="tBody"></tbody>
-    </table>
-  </div>
-</div>
-<script>
-const P=[
-  {id:"P6",n:"श्री योगेश कुमार (Shri Yogesh Kumar)",t:"2022 – वर्तमान",y:["2026-27","2025-26","2024-25","2023-24","2022-23"]},
-  {id:"P5",n:"श्री सुंदर सिंह (Shri Sunder Singh)",t:"2016 – 2021",y:["2021-22","2020-21","2019-20","2018-19","2017-18","2016-17"]},
-  {id:"P4",n:"श्री हरि सिंह (Shri Hari Singh)",t:"2010 – 2015",y:["2015-16","2014-15","2013-14","2012-13","2011-12","2010-11"]},
-  {id:"P3",n:"श्री सुमेर सिंह (Shri Sumer Singh)",t:"2005 – 2010",y:["2009-10","2008-09","2007-08","2006-07","2005-06"]},
-  {id:"P2",n:"श्री इंद्रजीत (Shri Inderjeet)",t:"2000 – 2005",y:["2004-05","2003-04","2002-03","2001-02","2000-01"]},
-  {id:"P1",n:"श्री जुगन सिंह (Shri Jugan Singh)",t:"1995 – 2000",y:["1999-00","1998-99","1997-98","1996-97","1995-96"]}
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+        <div class="funds-box">
+            <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण</h1>
+            <p class="funds-sub">ग्राम पंचायत तुमौला (ब्लॉक छाता, जिला मथुरा) — सरकारी पोर्टल से सीधे बजट, वाउचर एवं विकास कार्य सत्यापित करें:</p>
+
+            <!-- Direct Official Government Portal Links -->
+            <div class="gov-links">
+                <span>सरकारी पोर्टल पर सीधे जांचें:</span>
+                <a class="gov-btn green" href="https://egramswaraj.gov.in" target="_blank" rel="noopener">eGramSwaraj पोर्टल (बजट एवं वाउचर) ↗</a>
+                <a class="gov-btn" href="https://nregastrep.nic.in" target="_blank" rel="noopener">मनरेगा (MGNREGA UP MIS) ↗</a>
+                <a class="gov-btn" href="https://up.nic.in" target="_blank" rel="noopener">पंचायती राज विभाग (उ.प्र.) ↗</a>
+            </div>
+
+            <!-- Full Tenure Totals -->
+            <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):</div>
+            <div class="summary-row">
+                <div class="sum-card rec">
+                    <span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-rec">₹0</strong>
+                </div>
+                <div class="sum-card util">
+                    <span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-util">₹0</strong>
+                </div>
+                <div class="sum-card disc">
+                    <span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-disc">₹0</strong>
+                </div>
+            </div>
+
+            <!-- Dropdown Filters -->
+            <div class="filter-row">
+                <label for="pradhanSelect">ग्राम प्रधान चुनें:</label>
+                <select id="pradhanSelect">
+                    <option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>
+                </select>
+
+                <label for="yearSelect">वित्तीय वर्ष चुनें (नीचे सूची फ़िल्टर करें):</label>
+                <select id="yearSelect">
+                    <option value="ALL">सभी वर्ष (All Years)</option>
+                </select>
+
+                <button type="button" id="resetButton">सभी दिखाएं (Reset)</button>
+            </div>
+
+            <!-- Year-Wise Table -->
+            <div class="tbl-wrap">
+                <table class="funds-tbl">
+                    <thead>
+                        <tr>
+                            <th>ग्राम प्रधान एवं कार्यकाल</th>
+                            <th>वित्तीय वर्ष एवं योजना</th>
+                            <th>किया गया विकास कार्य (Development Done)</th>
+                            <th>सरकारी प्राप्त राशि (₹)</th>
+                            <th>उपयोग राशि (₹)</th>
+                            <th>विसंगति / शेष (₹)</th>
+                            <th>सरकारी पोर्टल लिंक / प्रमाण</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const pradhans = [
+            { id: "P6", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", years: ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23"] },
+            { id: "P5", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", years: ["2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"] },
+            { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: ["2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11"] },
+            { id: "P3", name: "श्री सुमेर सिंह (Shri Sumer Singh)", tenure: "2005 – 2010", years: ["2009-10", "2008-09", "2007-08", "2006-07", "2005-06"] },
+            { id: "P2", name: "श्री इंद्रजीत (Shri Inderjeet)", tenure: "2000 – 2005", years: ["2004-05", "2003-04", "2002-03", "2001-02", "2000-01"] },
+            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: ["1999-00", "1998-99", "1997-98", "1996-97", "1995-96"] }
+        ];
+
+        const records = [
+            {
+                pradhanId: "P6",
+                year: "2025-26",
+                scheme: "15वाँ वित्त आयोग एवं मनरेगा",
+                work: "कार्यवार विवरण एवं वाउचर देखने हेतु सरकारी पोर्टल लिंक पर क्लिक करें",
+                received: null,
+                utilized: null,
+                discrepancy: null,
+                status: "सरकारी पोर्टल पर उपलब्ध",
+                badge: "info",
+                url: "https://egramswaraj.gov.in"
+            },
+            {
+                pradhanId: "P6",
+                year: "2024-25",
+
+scheme: "15वाँ वित्त आयोग एवं मनरेगा",
+work: "वित्तीय वर्ष 2024-25 विकास कार्य एवं भुगतान विवरण",
+received: null,
+utilized: null,
+discrepancy: null,
+status: "सरकारी पोर्टल पर उपलब्ध",
+badge: "info",
+url: "egramswaraj.gov.in"
+},
+{
+pradhanId: "P5",
+year: "2016-17",
+scheme: "14वाँ वित्त आयोग एवं राज्य वित्त (eGramSwaraj आधिकारिक सार)",
+work: "वित्तीय वर्ष 2016-17 कुल पंचायत प्राप्ति एवं व्यय (स्रोत: eGramSwaraj)",
+received: 2220444,
+utilized: 1879905,
+discrepancy: 0,
+status: "आधिकारिक सार सत्यापित",
+badge: "ok",
+url: "egramswaraj.gov.in"
+}
 ];
-const R=[
-  {p:"P6",y:"2025-26",s:"15वाँ वित्त आयोग एवं मनरेगा",w:"कार्यवार वाउचर एवं बजट देखने हेतु सरकारी पोर्टल लिंक पर क्लिक करें",rec:null,util:null,disc:null,u:"https://egramswaraj.gov.in"},
-  {p:"P5",y:"2016-17",s:"14वाँ वित्त एवं राज्य वित्त (eGramSwaraj सार)",w:"वित्तीय वर्ष 2016-17 कुल पंचायत प्राप्ति एवं व्यय",rec:2220444,util:1879905,disc:0,u:"https://egramswaraj.gov.in"}
-];
-const pS=document.getElementById("pSel"),yS=document.getElementById("ySel");
-function fillP(){
-  pS.innerHTML='<option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>';
-  P.forEach(x=>{let o=document.createElement("option");o.value=x.id;o.textContent=x.n+" ("+x.t+")";pS.appendChild(o);});
+const pSel = document.getElementById("pradhanSelect");
+const ySel = document.getElementById("yearSelect");
+const rBtn = document.getElementById("resetButton");
+function fillPradhans() {
+pSel.innerHTML = 'सभी ग्राम प्रधान (1995 – वर्तमान)';
+pradhans.forEach(function(p) {
+const o = document.createElement("option");
+o.value = p.id;
+o.textContent = p.name + " (" + p.tenure + ")";
+pSel.appendChild(o);
+});
 }
-function fillY(pid){
-  yS.innerHTML='<option value="ALL">सभी वर्ष (All Years)</option>';
-  let list=pid==="ALL"?P.flatMap(x=>x.y):(P.find(x=>x.id===pid)?.y||[]);
-  list.forEach(yr=>{let o=document.createElement("option");o.value=yr;o.textContent=yr;yS.appendChild(o);});
+function fillYears(pid) {
+ySel.innerHTML = 'सभी वर्ष (All Years)';
+let list = [];
+if (pid === "ALL") {
+pradhans.forEach(function(p) { list = list.concat(p.years); });
+} else {
+const found = pradhans.find(function(p) { return p.id === pid; });
+if (found) list = found.years;
 }
-function fmt(v){return v===null?"पोर्टल पर देखें":"₹"+v.toLocaleString("en-IN");}
-function draw(){
-  const pid=pS.value,yr=yS.value,tb=document.getElementById("tBody");tb.innerHTML="";
-  const tRecs=pid==="ALL"?R:R.filter(r=>r.p===pid);
-  let sR=0,sU=0,sD=0,has=false;
-  tRecs.forEach(r=>{if(r.rec!==null){sR+=r.rec;sU+=r.util;sD+=r.disc;has=true;}});
-  const po=P.find(x=>x.id===pid);
-  document.getElementById("t-title").textContent=po?po.n+" — संपूर्ण कार्यकाल योग ("+po.t+"):":"सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
-  document.getElementById("t-rec").textContent=has?"₹"+sR.toLocaleString("en-IN"):"पोर्टल पर देखें";
-  document.getElementById("t-util").textContent=has?"₹"+sU.toLocaleString("en-IN"):"पोर्टल पर देखें";
-  document.getElementById("t-disc").textContent=has?"₹"+sD.toLocaleString("en-IN"):"₹0";
-  const rows=R.filter(r=>(pid==="ALL"||r.p===pid)&&(yr==="ALL"||r.y===yr));
-  if(!rows.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:18px;">इस वर्ष का स्थानीय डेटा दर्ज नहीं है — <a href="https://egramswaraj.gov.in" target="_blank">eGramSwaraj पोर्टल पर देखें ↗</a></td></tr>';return;}
-  rows.forEach(r=>{
-    const pObj=P.find(x=>x.id===r.p);
-    tb.innerHTML+='<tr><td><strong>'+pObj.n+'</strong><br><small>'+pObj.t+'</small></td><td><strong>'+r.y+'</strong><br><small>'+r.s+'</small></td><td>'+r.w+'</td><td>'+fmt(r.rec)+'</td><td>'+fmt(r.util)+'</td><td>'+fmt(r.disc)+'</td><td><a href="'+r.u+'" target="_blank">पोर्टल खोलें ↗</a></td></tr>';
-  });
+list.forEach(function(yr) {
+const o = document.createElement("option");
+o.value = yr;
+o.textContent = yr;
+ySel.appendChild(o);
+});
 }
-pS.onchange=()=>{fillY(pS.value);draw();};
-yS.onchange=draw;
-document.getElementById("rBtn").onclick=()=>{pS.value="ALL";fillY("ALL");draw();};
-fillP();fillY("ALL");draw();
-</script>
-</body>
-</html> EOF
+function fmt(val) {
+if (val === null || val === undefined) return "पोर्टल पर देखें";
+return "₹" + Number(val).toLocaleString("en-IN");
+}
+function render() {
+const pid = pSel.value;
+const yr = ySel.value;
+const tbody = document.getElementById("recordsBody");
+const titleEl = document.getElementById("tenure-title");
+tbody.innerHTML = "";
+// Full tenure totals (not affected by year dropdown)
+const tenureList = pid === "ALL" ? records : records.filter(function(r) { return r.pradhanId === pid; });
+let sumRec = 0, sumUtil = 0, sumDisc = 0, hasNum = false;
+tenureList.forEach(function(item) {
+if (item.received !== null) { sumRec += item.received; hasNum = true; }
+if (item.utilized !== null) { sumUtil += item.utilized; hasNum = true; }
+if (item.discrepancy !== null) { sumDisc += item.discrepancy; hasNum = true; }
+});
+const pObj = pradhans.find(function(p) { return p.id === pid; });
+titleEl.textContent = pObj
+? pObj.name + " — संपूर्ण कार्यकाल योग (" + pObj.tenure + "):"
+: "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
+document.getElementById("tot-rec").textContent = hasNum ? "₹" + sumRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("tot-util").textContent = hasNum ? "₹" + sumUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("tot-disc").textContent = hasNum ? "₹" + sumDisc.toLocaleString("en-IN") : "₹0";
+// Year-wise table rows
+const filtered = records.filter(function(r) {
+return (pid === "ALL" || r.pradhanId === pid) && (yr === "ALL" || r.year === yr);
+});
+if (filtered.length === 0) {
+const tr = document.createElement("tr");
+tr.innerHTML = 'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — eGramSwaraj पोर्टल खोलें ↗';
+tbody.appendChild(tr);
+} else {
+filtered.forEach(function(item) {
+const pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
+const bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
+const dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+const tr = document.createElement("tr");
+tr.innerHTML =
+'' + (pr ? pr.name : '') + '
+' + (pr ? pr.tenure : '') + '' +
+'' + item.year + '
+' + item.scheme + '' +
+'' + item.work + '' +
+'' + fmt(item.received) + '' +
+'' + fmt(item.utilized) + '' +
+'' + fmt(item.discrepancy) + '' +
+'' + item.status + '
+सरकारी पोर्टल पर खोलें ↗';
+tbody.appendChild(tr);
+});
+}
+}
+pSel.addEventListener("change", function() {
+fillYears(pSel.value);
+render();
+});
+ySel.addEventListener("change", render);
+rBtn.addEventListener("click", function() {
+pSel.value = "ALL";
+fillYears("ALL");
+render();
+});
+fillPradhans();
+fillYears("ALL");
+render();
 
 
-cd ~/tumaula-website && python3 -c '
-import re
-idx = open("index.html", encoding="utf-8").read()
-style = re.search(r"<style>.*?</style>", idx, re.S)
-nav = re.search(r"<(header|nav)\b.*?</\1>", idx, re.S)
-s_txt = style.group(0) if style else ""
-n_txt = (nav.group(0) if nav else "").replace("href=\"funds.html\"", "href=\"funds.html\" class=\"active\"")
-open("top.tmp", "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"hi\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>\n" + s_txt + "\n</head>\n<body>\n" + n_txt + "\n")
-' && cat top.tmp > funds.html && rm -f top.tmp && cat << 'EOF' >> funds.html
-<style>
-  .fc { max-width: 1150px; margin: 25px auto; padding: 22px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-family: Arial, sans-serif; color: #222; }
-  .fc h1 { color: #133c68; margin: 0 0 8px; font-size: 23px; }
-  .gov-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; margin: 14px 0 20px; }
-  .gov-btn { padding: 7px 13px; background: #133c68; color: #fff !important; text-decoration: none; border-radius: 5px; font-size: 13px; font-weight: bold; }
-  .gov-btn.g { background: #2e7d32; }
-  .s-grid { display: flex; gap: 15px; margin: 12px 0 22px; flex-wrap: wrap; }
-  .s-card { flex: 1; min-width: 210px; padding: 15px 18px; border-radius: 8px; border-left: 5px solid; }
-  .s-card.r { background: #e8f5e9; border-color: #2e7d32; }
-  .s-card.u { background: #e3f2fd; border-color: #1565c0; }
-  .s-card.d { background: #ffebee; border-color: #c62828; }
-  .s-card strong { font-size: 22px; display: block; margin-top: 6px; }
-  .f-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; background: #eef4fb; padding: 14px; border-radius: 8px; }
-  .f-bar select, .f-bar button { padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 14px; }
-  .f-bar button { background: #133c68; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-  .ftbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .ftbl th, .ftbl td { padding: 11px 12px; border: 1px solid #ddd; text-align: left; }
-  .ftbl th { background: #133c68; color: #fff; }
-  .ftbl tr:nth-child(even) { background: #f9fbfd; }
-</style>
-<div class="fc">
-  <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण</h1>
-  <div class="gov-bar">
-    <strong>सरकारी पोर्टल पर सीधे जांचें:</strong>
-    <a class="gov-btn g" href="https://egramswaraj.gov.in" target="_blank">eGramSwaraj पोर्टल ↗</a>
-    <a class="gov-btn" href="https://nregastrep.nic.in" target="_blank">मनरेगा (MGNREGA MIS) ↗</a>
-    <a class="gov-btn" href="https://up.nic.in" target="_blank">पंचायती राज उ.प्र. ↗</a>
-  </div>
-  <strong id="t-title" style="color:#133c68;font-size:16px;">संपूर्ण कार्यकाल योग (1995 – वर्तमान):</strong>
-  <div class="s-grid">
-    <div class="s-card r"><span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल)</span><strong id="t-rec">₹0</strong></div>
-    <div class="s-card u"><span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल)</span><strong id="t-util">₹0</strong></div>
-    <div class="s-card d"><span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल)</span><strong id="t-disc" style="color:#c62828;">₹0</strong></div>
-  </div>
-  <div class="f-bar">
-    <label><strong>ग्राम प्रधान:</strong></label>
-    <select id="pSel"></select>
-    <label><strong>वित्तीय वर्ष:</strong></label>
-    <select id="ySel"></select>
-    <button type="button" id="rBtn">सभी दिखाएं (Reset)</button>
-  </div>
-  <div style="overflow-x:auto;">
-    <table class="ftbl">
-      <thead><tr><th>ग्राम प्रधान</th><th>वर्ष एवं योजना</th><th>विकास कार्य</th><th>प्राप्त राशि</th><th>व्यय राशि</th><th>विसंगति</th><th>सरकारी लिंक</th></tr></thead>
-      <tbody id="tBody"></tbody>
-    </table>
-  </div>
-</div>
-<script>
-const P=[
-  {id:"P6",n:"श्री योगेश कुमार (Shri Yogesh Kumar)",t:"2022 – वर्तमान",y:["2026-27","2025-26","2024-25","2023-24","2022-23"]},
-  {id:"P5",n:"श्री सुंदर सिंह (Shri Sunder Singh)",t:"2016 – 2021",y:["2021-22","2020-21","2019-20","2018-19","2017-18","2016-17"]},
-  {id:"P4",n:"श्री हरि सिंह (Shri Hari Singh)",t:"2010 – 2015",y:["2015-16","2014-15","2013-14","2012-13","2011-12","2010-11"]},
-  {id:"P3",n:"श्री सुमेर सिंह (Shri Sumer Singh)",t:"2005 – 2010",y:["2009-10","2008-09","2007-08","2006-07","2005-06"]},
-  {id:"P2",n:"श्री इंद्रजीत (Shri Inderjeet)",t:"2000 – 2005",y:["2004-05","2003-04","2002-03","2001-02","2000-01"]},
-  {id:"P1",n:"श्री जुगन सिंह (Shri Jugan Singh)",t:"1995 – 2000",y:["1999-00","1998-99","1997-98","1996-97","1995-96"]}
-];
-const R=[
-  {p:"P6",y:"2025-26",s:"15वाँ वित्त आयोग एवं मनरेगा",w:"कार्यवार वाउचर एवं बजट देखने हेतु सरकारी पोर्टल लिंक पर क्लिक करें",rec:null,util:null,disc:null,u:"https://egramswaraj.gov.in"},
-  {p:"P5",y:"2016-17",s:"14वाँ वित्त एवं राज्य वित्त (eGramSwaraj सार)",w:"वित्तीय वर्ष 2016-17 कुल पंचायत प्राप्ति एवं व्यय",rec:2220444,util:1879905,disc:0,u:"https://egramswaraj.gov.in"}
-];
-const pS=document.getElementById("pSel"),yS=document.getElementById("ySel");
-function fillP(){
-  pS.innerHTML='<option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>';
-  P.forEach(x=>{let o=document.createElement("option");o.value=x.id;o.textContent=x.n+" ("+x.t+")";pS.appendChild(o);});
-}
-function fillY(pid){
-  yS.innerHTML='<option value="ALL">सभी वर्ष (All Years)</option>';
-  let list=pid==="ALL"?P.flatMap(x=>x.y):(P.find(x=>x.id===pid)?.y||[]);
-  list.forEach(yr=>{let o=document.createElement("option");o.value=yr;o.textContent=yr;yS.appendChild(o);});
-}
-function fmt(v){return v===null?"पोर्टल पर देखें":"₹"+v.toLocaleString("en-IN");}
-function draw(){
-  const pid=pS.value,yr=yS.value,tb=document.getElementById("tBody");tb.innerHTML="";
-  const tRecs=pid==="ALL"?R:R.filter(r=>r.p===pid);
-  let sR=0,sU=0,sD=0,has=false;
-  tRecs.forEach(r=>{if(r.rec!==null){sR+=r.rec;sU+=r.util;sD+=r.disc;has=true;}});
-  const po=P.find(x=>x.id===pid);
-  document.getElementById("t-title").textContent=po?po.n+" — संपूर्ण कार्यकाल योग ("+po.t+"):":"सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
-  document.getElementById("t-rec").textContent=has?"₹"+sR.toLocaleString("en-IN"):"पोर्टल पर देखें";
-  document.getElementById("t-util").textContent=has?"₹"+sU.toLocaleString("en-IN"):"पोर्टल पर देखें";
-  document.getElementById("t-disc").textContent=has?"₹"+sD.toLocaleString("en-IN"):"₹0";
-  const rows=R.filter(r=>(pid==="ALL"||r.p===pid)&&(yr==="ALL"||r.y===yr));
-  if(!rows.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:18px;">इस वर्ष का स्थानीय डेटा दर्ज नहीं है — <a href="https://egramswaraj.gov.in" target="_blank">eGramSwaraj पोर्टल पर देखें ↗</a></td></tr>';return;}
-  rows.forEach(r=>{
-    const pObj=P.find(x=>x.id===r.p);
-    tb.innerHTML+='<tr><td><strong>'+pObj.n+'</strong><br><small>'+pObj.t+'</small></td><td><strong>'+r.y+'</strong><br><small>'+r.s+'</small></td><td>'+r.w+'</td><td>'+fmt(r.rec)+'</td><td>'+fmt(r.util)+'</td><td>'+fmt(r.disc)+'</td><td><a href="'+r.u+'" target="_blank">पोर्टल खोलें ↗</a></td></tr>';
-  });
-}
-pS.onchange=()=>{fillY(pS.value);draw();};
-yS.onchange=draw;
-document.getElementById("rBtn").onclick=()=>{pS.value="ALL";fillY("ALL");draw();};
-fillP();fillY("ALL");draw();
-</script>
-</body>
-</html>
+
