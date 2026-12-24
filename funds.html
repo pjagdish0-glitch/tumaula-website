@@ -1,5 +1,3 @@
-cd ~/tumaula-website
-cat << 'EOF' > funds.html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -338,50 +336,36 @@ var filtered = records.filter(function(r) {
 return (pid === "ALL" || r.pradhanId === pid) && (yr === "ALL" || r.year === yr);
 });
 if (filtered.length === 0) {
-var emptyTr = document.createElement("tr");
-var emptyTd = document.createElement("td");
-emptyTd.colSpan = 7;
-emptyTd.style.textAlign = "center";
-emptyTd.style.padding = "20px";
-emptyTd.innerHTML = 'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — eGramSwaraj पोर्टल खोलें ↗';
-emptyTr.appendChild(emptyTd);
-tbody.appendChild(emptyTr);
-} else {
-for (var j = 0; j < filtered.length; j++) {
-var item = filtered[j];
-var pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
-var bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
-var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
-var tr = document.createElement("tr");
-tr.innerHTML =
-'' + (pr ? pr.name : '') + '
-' + (pr ? pr.tenure : '') + '' +
-'' + item.year + '
-' + item.scheme + '' +
-'' + item.work + '' +
-'' + fmt(item.received) + '' +
-'' + fmt(item.utilized) + '' +
-'' + fmt(item.discrepancy) + '' +
-'' + item.status + '
-सरकारी पोर्टल पर खोलें ↗';
-tbody.appendChild(tr);
-}
-}
-}
-pSel.addEventListener("change", function() {
-fillYears(pSel.value);
-render();
-});
-ySel.addEventListener("change", render);
-rBtn.addEventListener("click", function() {
-pSel.value = "ALL";
-fillYears("ALL");
-render();
-});
-fillPradhans();
-fillYears("ALL");
-render();
+                var emptyTr = document.createElement("tr");
+                emptyTr.innerHTML = '<td colspan="7" style="text-align:center; padding:20px;">इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — <a href="https://egramswaraj.gov.in" target="_blank" rel="noopener" style="color:#1565c0; font-weight:bold;">eGramSwaraj पोर्टल खोलें ↗</a></td>';
+                tbody.appendChild(emptyTr);
+            } else {
+                for (var j = 0; j < filtered.length; j++) {
+                    var item = filtered[j];
+                    var pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
+                    var bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
+                    var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+                    var tr = document.createElement("tr");
+                    tr.innerHTML =
+                        '<td><strong>' + (pr ? pr.name : '') + '</strong><br><small style="color:#555;">' + (pr ? pr.tenure : '') + '</small></td>' +
+                        '<td><strong>' + item.year + '</strong><br><small style="color:#555;">' + item.scheme + '</small></td>' +
+                        '<td>' + item.work + '</td>' +
+                        '<td>' + fmt(item.received) + '</td>' +
+                        '<td>' + fmt(item.utilized) + '</td>' +
+                        '<td style="' + dColor + '">' + fmt(item.discrepancy) + '</td>' +
+                        '<td><span class="' + bClass + '">' + item.status + '</span><br><a href="' + item.url + '" target="_blank" rel="noopener" style="color:#1565c0; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">सरकारी पोर्टल पर खोलें ↗</a></td>';
+                    tbody.appendChild(tr);
+                }
+            }
+        }
 
+        pSel.addEventListener("change", function() { fillYears(pSel.value); render(); });
+        ySel.addEventListener("change", render);
+        rBtn.addEventListener("click", function() { pSel.value = "ALL"; fillYears("ALL"); render(); });
 
-
-EOF
+        fillPradhans();
+        fillYears("ALL");
+        render();
+    </script>
+</body>
+</html>
