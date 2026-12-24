@@ -408,7 +408,17 @@ o.textContent = list[k];
 ySel.appendChild(o);
 }
 }
-function fmt(val) {
+
+        function getExactReportUrl(shortYear, fallbackUrl) {
+            var parts = shortYear.split("-");
+            if (parts.length === 2 && parseInt(parts[0], 10) >= 2016) {
+                var fullYear = parts[0] + "-" + parts[0].substring(0, 2) + parts[1];
+                return "https://egramswaraj.gov.in/" + "FileRedirect.jsp?FD=ExpFY" + fullYear + "/9&name=77931.html";
+            }
+            return fallbackUrl;
+        }
+
+        function fmt(val) {
 if (val === null || val === undefined) return "पोर्टल पर देखें";
 return "₹" + Number(val).toLocaleString("en-IN");
 }
@@ -453,7 +463,7 @@ if (filtered.length === 0) {
                         '<td>' + fmt(item.received) + '</td>' +
                         '<td>' + fmt(item.utilized) + '</td>' +
                         '<td style="' + dColor + '">' + fmt(item.discrepancy) + '</td>' +
-                        '<td><span class="' + bClass + '">' + item.status + '</span><br><a href="' + item.url + '" target="_blank" rel="noopener" style="color:#1565c0; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">सरकारी पोर्टल पर खोलें ↗</a></td>';
+                        '<td><span class="' + bClass + '">' + item.status + '</span><br><a href="' + getExactReportUrl(item.year, item.url) + '" target="_blank" rel="noopener" style="color:#1565c0; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">सरकारी पोर्टल पर खोलें ↗</a></td>';
                     tbody.appendChild(tr);
                 }
             }
