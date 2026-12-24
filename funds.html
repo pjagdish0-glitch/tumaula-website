@@ -1,3 +1,4 @@
+cd ~/tumaula-website && cat << 'EOF' > funds.html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -138,7 +139,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation Bar (Exact match with index.html) -->
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand">
@@ -158,13 +158,11 @@
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="main-wrapper">
         <div class="funds-box">
             <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण</h1>
             <p class="funds-sub">ग्राम पंचायत तुमौला (ब्लॉक छाता, जिला मथुरा) — सरकारी पोर्टल से सीधे बजट, वाउचर एवं विकास कार्य सत्यापित करें:</p>
 
-            <!-- Direct Official Government Portal Links -->
             <div class="gov-links">
                 <span>सरकारी पोर्टल पर सीधे जांचें:</span>
                 <a class="gov-btn green" href="https://egramswaraj.gov.in" target="_blank" rel="noopener">eGramSwaraj पोर्टल (बजट एवं वाउचर) ↗</a>
@@ -172,7 +170,6 @@
                 <a class="gov-btn" href="https://up.nic.in" target="_blank" rel="noopener">पंचायती राज विभाग (उ.प्र.) ↗</a>
             </div>
 
-            <!-- Full Tenure Totals -->
             <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):</div>
             <div class="summary-row">
                 <div class="sum-card rec">
@@ -189,7 +186,6 @@
                 </div>
             </div>
 
-            <!-- Dropdown Filters -->
             <div class="filter-row">
                 <label for="pradhanSelect">ग्राम प्रधान चुनें:</label>
                 <select id="pradhanSelect">
@@ -204,7 +200,6 @@
                 <button type="button" id="resetButton">सभी दिखाएं (Reset)</button>
             </div>
 
-            <!-- Year-Wise Table -->
             <div class="tbl-wrap">
                 <table class="funds-tbl">
                     <thead>
@@ -225,7 +220,7 @@
     </main>
 
     <script>
-        const pradhans = [
+        var pradhans = [
             { id: "P6", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", years: ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23"] },
             { id: "P5", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", years: ["2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"] },
             { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: ["2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11"] },
@@ -234,7 +229,7 @@
             { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: ["1999-00", "1998-99", "1997-98", "1996-97", "1995-96"] }
         ];
 
-        const records = [
+        var records = [
             {
                 pradhanId: "P6",
                 year: "2025-26",
@@ -250,15 +245,14 @@
             {
                 pradhanId: "P6",
                 year: "2024-25",
-
-scheme: "15वाँ वित्त आयोग एवं मनरेगा",
-work: "वित्तीय वर्ष 2024-25 विकास कार्य एवं भुगतान विवरण",
-received: null,
-utilized: null,
-discrepancy: null,
-status: "सरकारी पोर्टल पर उपलब्ध",
-badge: "info",
-url: "egramswaraj.gov.in"
+                scheme: "15वाँ वित्त आयोग एवं मनरेगा",
+                work: "वित्तीय वर्ष 2024-25 विकास कार्य एवं भुगतान विवरण",
+                received: null,
+                utilized: null,
+                discrepancy: null,
+                status: "सरकारी पोर्टल पर उपलब्ध",
+                badge: "info",
+url: "https://egramswaraj.gov.in"
 },
 {
 pradhanId: "P5",
@@ -270,76 +264,94 @@ utilized: 1879905,
 discrepancy: 0,
 status: "आधिकारिक सार सत्यापित",
 badge: "ok",
-url: "egramswaraj.gov.in"
+url: "https://egramswaraj.gov.in"
 }
 ];
-const pSel = document.getElementById("pradhanSelect");
-const ySel = document.getElementById("yearSelect");
-const rBtn = document.getElementById("resetButton");
+var pSel = document.getElementById("pradhanSelect");
+var ySel = document.getElementById("yearSelect");
+var rBtn = document.getElementById("resetButton");
 function fillPradhans() {
-pSel.innerHTML = 'सभी ग्राम प्रधान (1995 – वर्तमान)';
-pradhans.forEach(function(p) {
-const o = document.createElement("option");
-o.value = p.id;
-o.textContent = p.name + " (" + p.tenure + ")";
+pSel.innerHTML = "";
+var defOpt = document.createElement("option");
+defOpt.value = "ALL";
+defOpt.textContent = "सभी ग्राम प्रधान (1995 – वर्तमान)";
+pSel.appendChild(defOpt);
+for (var i = 0; i < pradhans.length; i++) {
+var o = document.createElement("option");
+o.value = pradhans[i].id;
+o.textContent = pradhans[i].name + " (" + pradhans[i].tenure + ")";
 pSel.appendChild(o);
-});
+}
 }
 function fillYears(pid) {
-ySel.innerHTML = 'सभी वर्ष (All Years)';
-let list = [];
+ySel.innerHTML = "";
+var defOpt = document.createElement("option");
+defOpt.value = "ALL";
+defOpt.textContent = "सभी वर्ष (All Years)";
+ySel.appendChild(defOpt);
+var list = [];
 if (pid === "ALL") {
-pradhans.forEach(function(p) { list = list.concat(p.years); });
-} else {
-const found = pradhans.find(function(p) { return p.id === pid; });
-if (found) list = found.years;
+for (var i = 0; i < pradhans.length; i++) {
+list = list.concat(pradhans[i].years);
 }
-list.forEach(function(yr) {
-const o = document.createElement("option");
-o.value = yr;
-o.textContent = yr;
+} else {
+for (var j = 0; j < pradhans.length; j++) {
+if (pradhans[j].id === pid) {
+list = pradhans[j].years;
+break;
+}
+}
+}
+for (var k = 0; k < list.length; k++) {
+var o = document.createElement("option");
+o.value = list[k];
+o.textContent = list[k];
 ySel.appendChild(o);
-});
+}
 }
 function fmt(val) {
 if (val === null || val === undefined) return "पोर्टल पर देखें";
 return "₹" + Number(val).toLocaleString("en-IN");
 }
 function render() {
-const pid = pSel.value;
-const yr = ySel.value;
-const tbody = document.getElementById("recordsBody");
-const titleEl = document.getElementById("tenure-title");
+var pid = pSel.value;
+var yr = ySel.value;
+var tbody = document.getElementById("recordsBody");
+var titleEl = document.getElementById("tenure-title");
 tbody.innerHTML = "";
-// Full tenure totals (not affected by year dropdown)
-const tenureList = pid === "ALL" ? records : records.filter(function(r) { return r.pradhanId === pid; });
-let sumRec = 0, sumUtil = 0, sumDisc = 0, hasNum = false;
-tenureList.forEach(function(item) {
-if (item.received !== null) { sumRec += item.received; hasNum = true; }
-if (item.utilized !== null) { sumUtil += item.utilized; hasNum = true; }
-if (item.discrepancy !== null) { sumDisc += item.discrepancy; hasNum = true; }
-});
-const pObj = pradhans.find(function(p) { return p.id === pid; });
+var tenureList = pid === "ALL" ? records : records.filter(function(r) { return r.pradhanId === pid; });
+var sumRec = 0, sumUtil = 0, sumDisc = 0, hasNum = false;
+for (var i = 0; i < tenureList.length; i++) {
+if (tenureList[i].received !== null) { sumRec += tenureList[i].received; hasNum = true; }
+if (tenureList[i].utilized !== null) { sumUtil += tenureList[i].utilized; hasNum = true; }
+if (tenureList[i].discrepancy !== null) { sumDisc += tenureList[i].discrepancy; hasNum = true; }
+}
+var pObj = pradhans.find(function(p) { return p.id === pid; });
 titleEl.textContent = pObj
 ? pObj.name + " — संपूर्ण कार्यकाल योग (" + pObj.tenure + "):"
 : "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
 document.getElementById("tot-rec").textContent = hasNum ? "₹" + sumRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
 document.getElementById("tot-util").textContent = hasNum ? "₹" + sumUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
 document.getElementById("tot-disc").textContent = hasNum ? "₹" + sumDisc.toLocaleString("en-IN") : "₹0";
-// Year-wise table rows
-const filtered = records.filter(function(r) {
+var filtered = records.filter(function(r) {
 return (pid === "ALL" || r.pradhanId === pid) && (yr === "ALL" || r.year === yr);
 });
 if (filtered.length === 0) {
-const tr = document.createElement("tr");
-tr.innerHTML = 'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — eGramSwaraj पोर्टल खोलें ↗';
-tbody.appendChild(tr);
+var emptyTr = document.createElement("tr");
+var emptyTd = document.createElement("td");
+emptyTd.colSpan = 7;
+emptyTd.style.textAlign = "center";
+emptyTd.style.padding = "20px";
+emptyTd.innerHTML = 'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — eGramSwaraj पोर्टल खोलें ↗';
+emptyTr.appendChild(emptyTd);
+tbody.appendChild(emptyTr);
 } else {
-filtered.forEach(function(item) {
-const pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
-const bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
-const dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
-const tr = document.createElement("tr");
+for (var j = 0; j < filtered.length; j++) {
+var item = filtered[j];
+var pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
+var bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
+var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+var tr = document.createElement("tr");
 tr.innerHTML =
 '' + (pr ? pr.name : '') + '
 ' + (pr ? pr.tenure : '') + '' +
@@ -352,7 +364,7 @@ tr.innerHTML =
 '' + item.status + '
 सरकारी पोर्टल पर खोलें ↗';
 tbody.appendChild(tr);
-});
+}
 }
 }
 pSel.addEventListener("change", function() {
@@ -371,3 +383,4 @@ render();
 
 
 
+EOF
