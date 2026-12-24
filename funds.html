@@ -1,86 +1,84 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Panchayat Tumaula - Mathura, Uttar Pradesh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="Gram Panchayat Tumaula Logo" class="nav-logo">
+                ग्राम पंचायत तुमौला
+            </a>
+            <nav class="nav-links">
+                <a href="profile.html">ग्राम पंचायत</a>
+                <a href="pradhan.html">ग्राम प्रधान</a>
+                <a href="services.html">ग्राम पंचायत सेवाएं</a>
+ <a href="funds.html" class="active">विकास कार्य एवं बजट</a>
+                <a href="#">पंचायत समाचार</a>
+                <a href="#">गैलरी</a>
+                <a href="contact.html">संपर्क करें</a>
+                <a href="about.html">हमारे बारे में</a>
+            </nav>
+        </div>
+    </header>
   <style>
-    body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f6f9; color: #222; }
-    .navbar { background-color: #133c68; color: white; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: bold; }
-    .brand img { width: 42px; height: 42px; border-radius: 50%; background: white; padding: 2px; }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .nav-links a { color: white; text-decoration: none; font-size: 15px; padding-bottom: 4px; }
-    .nav-links a:hover, .nav-links a.active { border-bottom: 2px solid #ffd166; font-weight: 600; }
-    .container { max-width: 1150px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    h1 { color: #133c68; margin-top: 0; font-size: 24px; }
-    .subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+    .funds-container { max-width: 1150px; margin: 30px auto; padding: 25px; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-family: Arial, sans-serif; color: #222; }
+    .funds-container h1 { color: #133c68; margin-top: 0; font-size: 24px; }
+    .funds-subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
     .summary-grid { display: flex; gap: 16px; margin-bottom: 25px; flex-wrap: wrap; }
-    .card { flex: 1; min-width: 220px; padding: 16px 20px; border-radius: 8px; border-left: 5px solid; }
-    .card.received { background: #e8f5e9; border-color: #2e7d32; }
-    .card.utilized { background: #e3f2fd; border-color: #1565c0; }
-    .card.discrepancy { background: #ffebee; border-color: #c62828; }
-    .card span { font-size: 14px; color: #444; display: block; }
-    .card strong { font-size: 24px; margin-top: 6px; display: block; }
-    .card.discrepancy strong { color: #c62828; }
+    .f-card { flex: 1; min-width: 220px; padding: 16px 20px; border-radius: 8px; border-left: 5px solid; }
+    .f-card.received { background: #e8f5e9; border-color: #2e7d32; }
+    .f-card.utilized { background: #e3f2fd; border-color: #1565c0; }
+    .f-card.discrepancy { background: #ffebee; border-color: #c62828; }
+    .f-card span { font-size: 14px; color: #444; display: block; }
+    .f-card strong { font-size: 24px; margin-top: 6px; display: block; }
+    .f-card.discrepancy strong { color: #c62828; }
     .filter-bar { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; background: #eef4fb; padding: 15px 18px; border-radius: 8px; border: 1px solid #cbd5e1; }
-    .filter-bar label { font-size: 15px; color: #133c68; }
-    .filter-bar select, .filter-bar button { padding: 9px 14px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 15px; background: white; }
-    .filter-bar button { background: #133c68; color: white; border: none; cursor: pointer; font-weight: bold; }
+    .filter-bar label { font-size: 15px; color: #133c68; font-weight: bold; }
+    .filter-bar select, .filter-bar button { padding: 9px 14px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 15px; background: #fff; }
+    .filter-bar button { background: #133c68; color: #fff; border: none; cursor: pointer; font-weight: bold; }
     .table-wrapper { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
-    th { background-color: #133c68; color: white; }
-    tr:nth-child(even) { background-color: #f9fbfd; }
+    .funds-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .funds-table th, .funds-table td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+    .funds-table th { background-color: #133c68; color: #fff; }
+    .funds-table tr:nth-child(even) { background-color: #f9fbfd; }
     .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
     .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
     .proof-link { color: #1565c0; text-decoration: underline; font-weight: 500; display: inline-block; margin-top: 5px; }
   </style>
-</head>
-<body>
-  <header class="navbar">
-    <div class="brand">
-      <img src="logo.png" alt="Logo" onerror="this.style.display=\x27none\x27">
-      <span>ग्राम पंचायत तुमौला</span>
-    </div>
-    <nav class="nav-links">
-      <a href="index.html">ग्राम पंचायत</a>
-      <a href="pradhan.html">ग्राम प्रधान</a>
-      <a href="services.html">ग्राम पंचायत सेवाएं</a>
-      <a href="funds.html" class="active">विकास कार्य एवं बजट</a>
-      <a href="news.html">पंचायत समाचार</a>
-      <a href="gallery.html">गैलरी</a>
-      <a href="contact.html">संपर्क करें</a>
-      <a href="about.html">हमारे बारे में</a>
-    </nav>
-  </header>
 
-  <div class="container">
+  <div class="funds-container">
     <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण</h1>
-    <p class="subtitle">आधिकारिक स्रोत: eGramSwaraj पोर्टल, मनरेगा MIS, सोशल ऑडिट रिपोर्ट एवं सूचना का अधिकार (RTI) अभिलेख</p>
+    <p class="funds-subtitle">आधिकारिक स्रोत: eGramSwaraj पोर्टल, मनरेगा MIS, सोशल ऑडिट रिपोर्ट एवं सूचना का अधिकार (RTI) अभिलेख</p>
 
     <div class="summary-grid">
-      <div class="card received"><span>कुल प्राप्त सरकारी राशि (Total Received)</span><strong id="total-received">₹0</strong></div>
-      <div class="card utilized"><span>सत्यापित विकास व्यय (Verified Utilized)</span><strong id="total-utilized">₹0</strong></div>
-      <div class="card discrepancy"><span>विसंगति / अप्रमाणित व्यय (Discrepancy / Under Audit)</span><strong id="total-discrepancy">₹0</strong></div>
+      <div class="f-card received"><span>कुल प्राप्त सरकारी राशि (Total Received)</span><strong id="total-received">₹0</strong></div>
+      <div class="f-card utilized"><span>सत्यापित विकास व्यय (Verified Utilized)</span><strong id="total-utilized">₹0</strong></div>
+      <div class="f-card discrepancy"><span>विसंगति / अप्रमाणित व्यय (Discrepancy / Under Audit)</span><strong id="total-discrepancy">₹0</strong></div>
     </div>
 
     <div class="filter-bar">
-      <label for="pradhanFilter"><strong>ग्राम प्रधान चुनें:</strong></label>
-      <select id="pradhanFilter" onchange="onPradhanChange()">
-        <option value="ALL">सभी ग्राम प्रधान (All Pradhans)</option>
+      <label for="pradhanFilter">ग्राम प्रधान चुनें:</label>
+      <select id="pradhanFilter">
+        <option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>
       </select>
 
-      <label for="yearFilter"><strong>वित्तीय वर्ष चुनें:</strong></label>
-      <select id="yearFilter" onchange="renderTable()">
+      <label for="yearFilter">वित्तीय वर्ष चुनें:</label>
+      <select id="yearFilter">
         <option value="ALL">सभी वर्ष (All Years)</option>
       </select>
 
-      <button onclick="resetFilters()">सभी दिखाएं (Reset)</button>
+      <button type="button" id="resetBtn">सभी दिखाएं (Reset)</button>
     </div>
 
     <div class="table-wrapper">
-      <table>
+      <table class="funds-table">
         <thead>
           <tr>
             <th>ग्राम प्रधान एवं कार्यकाल</th>
@@ -134,9 +132,12 @@
       }
     ];
 
+    const pSelect = document.getElementById("pradhanFilter");
+    const ySelect = document.getElementById("yearFilter");
+    const resetBtn = document.getElementById("resetBtn");
+
     function populatePradhans() {
-      const pSelect = document.getElementById("pradhanFilter");
-      pSelect.innerHTML = "<option value=\"ALL\">सभी ग्राम प्रधान (1995 – वर्तमान)</option>";
+      pSelect.innerHTML = '<option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>';
       pradhans.forEach(p => {
         const opt = document.createElement("option");
         opt.value = p.id;
@@ -146,8 +147,7 @@
     }
 
     function populateYears(pradhanId) {
-      const ySelect = document.getElementById("yearFilter");
-      ySelect.innerHTML = "<option value=\"ALL\">सभी वर्ष (All Years)</option>";
+      ySelect.innerHTML = '<option value="ALL">सभी वर्ष (All Years)</option>';
       let yearsList = [];
       if (pradhanId === "ALL") {
         pradhans.forEach(p => { yearsList = yearsList.concat(p.years); });
@@ -163,21 +163,9 @@
       });
     }
 
-    function onPradhanChange() {
-      const selectedPradhan = document.getElementById("pradhanFilter").value;
-      populateYears(selectedPradhan);
-      renderTable();
-    }
-
-    function resetFilters() {
-      document.getElementById("pradhanFilter").value = "ALL";
-      populateYears("ALL");
-      renderTable();
-    }
-
     function renderTable() {
-      const selectedPradhan = document.getElementById("pradhanFilter").value;
-      const selectedYear = document.getElementById("yearFilter").value;
+      const selectedPradhan = pSelect.value;
+      const selectedYear = ySelect.value;
       const tbody = document.getElementById("fund-table-body");
       tbody.innerHTML = "";
 
@@ -190,7 +178,9 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = "<tr><td colspan=\"7\" style=\"text-align:center; padding:20px; color:#555;\">चयनित ग्राम प्रधान / वित्तीय वर्ष के लिए अभी कोई रिकॉर्ड दर्ज नहीं है।</td></tr>";
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="7" style="text-align:center; padding:20px; color:#555;">चयनित ग्राम प्रधान / वित्तीय वर्ष के लिए अभी कोई रिकॉर्ड दर्ज नहीं है।</td>';
+        tbody.appendChild(tr);
       } else {
         filtered.forEach(item => {
           sumRec += item.received;
@@ -201,27 +191,41 @@
           const badgeClass = item.isIssue ? "badge-warn" : "badge-ok";
           const discColor = item.discrepancy > 0 ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
 
-          tbody.innerHTML +=
-            "<tr>" +
-              "<td><strong>" + (pObj ? pObj.name : "") + "</strong><br><small style=\"color:#555;\">" + (pObj ? pObj.tenure : "") + "</small></td>" +
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><strong>' + (pObj ? pObj.name : '') + '</strong><br><small style="color:#555;">' + (pObj ? pObj.tenure : '') + '</small></td>' +
+            '<td><strong>' + item.year + '</strong><br><small style="color:#555;">' + item.scheme + '</small></td>' +
+            '<td>' + item.work + '</td>' +
+            '<td>₹' + item.received.toLocaleString('en-IN') + '</td>' +
+            '<td>₹' + item.utilized.toLocaleString('en-IN') + '</td>' +
+            '<td style="' + discColor + '">₹' + item.discrepancy.toLocaleString('en-IN') + '</td>' +
+            '<td><span class="' + badgeClass + '">' + item.status + '</span><br><a class="proof-link" href="' + item.proofUrl + '" target="_blank">दस्तावेज़ देखें</a></td>';
+          tbody.appendChild(tr);
+        });
+      }
 
-"" + item.year + "
-<small style="color:#555;">" + item.scheme + "" +
-"" + item.work + "" +
-"₹" + item.received.toLocaleString("en-IN") + "" +
-"₹" + item.utilized.toLocaleString("en-IN") + "" +
-"<td style="" + discColor + "">₹" + item.discrepancy.toLocaleString("en-IN") + "" +
-"<span class="" + badgeClass + "">" + item.status + "
-<a class="proof-link" href="" + item.proofUrl + "" target="_blank">दस्तावेज़ देखें" +
-"";
-});
-}
-document.getElementById("total-received").innerText = "₹" + sumRec.toLocaleString("en-IN");
-document.getElementById("total-utilized").innerText = "₹" + sumUtil.toLocaleString("en-IN");
-document.getElementById("total-discrepancy").innerText = "₹" + sumDisc.toLocaleString("en-IN");
-}
-populatePradhans();
-populateYears("ALL");
-renderTable();
+      document.getElementById("total-received").innerText = "₹" + sumRec.toLocaleString('en-IN');
+      document.getElementById("total-utilized").innerText = "₹" + sumUtil.toLocaleString('en-IN');
+      document.getElementById("total-discrepancy").innerText = "₹" + sumDisc.toLocaleString('en-IN');
+    }
 
+    pSelect.addEventListener("change", () => {
+      populateYears(pSelect.value);
+      renderTable();
+    });
 
+    ySelect.addEventListener("change", renderTable);
+
+    resetBtn.addEventListener("click", () => {
+      pSelect.value = "ALL";
+      populateYears("ALL");
+      renderTable();
+    });
+
+    populatePradhans();
+    populateYears("ALL");
+    renderTable();
+  </script>
+
+</body>
+</html>
