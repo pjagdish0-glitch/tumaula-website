@@ -1,4 +1,4 @@
-cd ~/tumaula-website
+rm -f make_funds.py
 cat << 'EOF' > funds.html
 <!DOCTYPE html>
 <html lang="hi">
@@ -40,7 +40,6 @@ cat << 'EOF' > funds.html
     </style>
 </head>
 <body>
-
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand">
@@ -74,31 +73,16 @@ cat << 'EOF' > funds.html
 
             <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):</div>
             <div class="summary-row">
-                <div class="sum-card rec">
-                    <span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span>
-                    <strong id="tot-rec">₹0</strong>
-                </div>
-                <div class="sum-card util">
-                    <span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल योग)</span>
-                    <strong id="tot-util">₹0</strong>
-                </div>
-                <div class="sum-card disc">
-                    <span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल योग)</span>
-                    <strong id="tot-disc">₹0</strong>
-                </div>
+                <div class="sum-card rec"><span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span><strong id="tot-rec">₹0</strong></div>
+                <div class="sum-card util"><span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल योग)</span><strong id="tot-util">₹0</strong></div>
+                <div class="sum-card disc"><span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल योग)</span><strong id="tot-disc">₹0</strong></div>
             </div>
 
             <div class="filter-row">
                 <label for="pradhanSelect">ग्राम प्रधान चुनें:</label>
-                <select id="pradhanSelect">
-                    <option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>
-                </select>
-
+                <select id="pradhanSelect"><option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option></select>
                 <label for="yearSelect">वित्तीय वर्ष चुनें (नीचे सूची फ़िल्टर करें):</label>
-                <select id="yearSelect">
-                    <option value="ALL">सभी वर्ष (All Years)</option>
-                </select>
-
+                <select id="yearSelect"><option value="ALL">सभी वर्ष (All Years)</option></select>
                 <button type="button" id="resetButton">सभी दिखाएं (Reset)</button>
             </div>
 
@@ -171,7 +155,7 @@ cat << 'EOF' > funds.html
                     var yrLabel = (i < 9) ? y1 : y2;
                     rowsHtml += "<tr><td>" + m[0] + ", " + yrLabel + "</td><td>₹" + m[1] + "</td><td>₹" + m[2] + "</td></tr>";
                 }
-rowsHtml += "कुल योग (Total)₹" + dataObj.received.toLocaleString("en-IN", {minimumFractionDigits: 2}) + "₹" + dataObj.utilized.toLocaleString("en-IN", {minimumFractionDigits: 2}) + "";
+                rowsHtml += "<tr style='background:#e8f5e9;font-weight:bold;'><td>कुल योग (Total)</td><td>₹" + dataObj.received.toLocaleString("en-IN", {minimumFractionDigits:2}) + "</td><td>₹" + dataObj.utilized.toLocaleString("en-IN", {minimumFractionDigits:2}) + "</td></tr>";
 } else {
 for (var j = 0; j < monthNames.length; j++) {
 var yrLbl = (j < 9) ? y1 : y2;
@@ -192,16 +176,16 @@ var pr = pradhans[pIdx];
 for (var yIdx = 0; yIdx < pr.years.length; yIdx++) {
 var yrStr = pr.years[yIdx];
 var v = verifiedData[yrStr];
-var isDigitalEra = parseInt(yrStr.substring(0, 4), 10) >= 2015;
+var isDigital = parseInt(yrStr.substring(0, 4), 10) >= 2015;
 records.push({
 pradhanId: pr.id,
 year: yrStr,
-scheme: v ? v.scheme : (isDigitalEra ? "eGramSwaraj एवं मनरेगा अभिलेख" : "ग्राम पंचायत कैशबुक / RTI अभिलेख"),
+scheme: v ? v.scheme : (isDigital ? "eGramSwaraj एवं मनरेगा अभिलेख" : "ग्राम पंचायत कैशबुक / RTI अभिलेख"),
 work: buildMonthlyHtml(yrStr, v, pr),
 received: v ? v.received : null,
 utilized: v ? v.utilized : null,
 discrepancy: v ? v.discrepancy : null,
-status: v ? v.status : (isDigitalEra ? "सरकारी पोर्टल पर उपलब्ध" : "ब्लॉक / RTI अभिलेख लंबित"),
+status: v ? v.status : (isDigital ? "सरकारी पोर्टल पर उपलब्ध" : "ब्लॉक / RTI अभिलेख लंबित"),
 badge: v ? v.badge : "info",
 url: v ? v.url : "https://egramswaraj.gov.in"
 });
@@ -211,11 +195,7 @@ var pSel = document.getElementById("pradhanSelect");
 var ySel = document.getElementById("yearSelect");
 var rBtn = document.getElementById("resetButton");
 function fillPradhans() {
-pSel.innerHTML = "";
-var defOpt = document.createElement("option");
-defOpt.value = "ALL";
-defOpt.textContent = "सभी ग्राम प्रधान (1995 – वर्तमान)";
-pSel.appendChild(defOpt);
+pSel.innerHTML = 'सभी ग्राम प्रधान (1995 – वर्तमान)';
 for (var i = 0; i < pradhans.length; i++) {
 var o = document.createElement("option");
 o.value = pradhans[i].id;
@@ -224,23 +204,13 @@ pSel.appendChild(o);
 }
 }
 function fillYears(pid) {
-ySel.innerHTML = "";
-var defOpt = document.createElement("option");
-defOpt.value = "ALL";
-defOpt.textContent = "सभी वर्ष (All Years)";
-ySel.appendChild(defOpt);
+ySel.innerHTML = 'सभी वर्ष (All Years)';
 var list = [];
 if (pid === "ALL") {
-for (var i = 0; i < pradhans.length; i++) {
-list = list.concat(pradhans[i].years);
-}
+for (var i = 0; i < pradhans.length; i++) { list = list.concat(pradhans[i].years); }
 } else {
-for (var j = 0; j < pradhans.length; j++) {
-if (pradhans[j].id === pid) {
-list = pradhans[j].years;
-break;
-}
-}
+var found = pradhans.find(function(p) { return p.id === pid; });
+if (found) list = found.years;
 }
 for (var k = 0; k < list.length; k++) {
 var o = document.createElement("option");
@@ -280,7 +250,7 @@ for (var j = 0; j < filtered.length; j++) {
 var item = filtered[j];
 var pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
 var bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
-var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828;font-weight:bold;" : "color:#2e7d32;";
 var tr = document.createElement("tr");
 tr.innerHTML =
 "" + (pr ? pr.name : "") + "
