@@ -173,7 +173,7 @@
                 <a class="gov-btn" href="https://egramswaraj.gov.in/paymentReport.do" target="_blank" rel="noopener">पंचायती राज विभाग (उ.प्र.) ↗</a>
             </div>
 
-            <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):</div>
+            <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1951 – वर्तमान):</div>
             <div class="summary-row">
                 <div class="sum-card rec">
                     <span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span>
@@ -192,7 +192,7 @@
             <div class="filter-row">
                 <label for="pradhanSelect">ग्राम प्रधान चुनें:</label>
                 <select id="pradhanSelect">
-                    <option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>
+                    <option value="ALL">सभी ग्राम प्रधान (1951 – वर्तमान)</option>
                 </select>
 
                 <label for="yearSelect">वित्तीय वर्ष चुनें (नीचे सूची फ़िल्टर करें):</label>
@@ -229,7 +229,7 @@
             { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: new Array("2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11") },
             { id: "P3", name: "श्री सुमेर सिंह (Shri Sumer Singh)", tenure: "2005 – 2010", years: new Array("2009-10", "2008-09", "2007-08", "2006-07", "2005-06") },
             { id: "P2", name: "श्री इंद्रजीत (Shri Inderjeet)", tenure: "2000 – 2005", years: new Array("2004-05", "2003-04", "2002-03", "2001-02", "2000-01") },
-            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: new Array("1999-00", "1998-99", "1997-98", "1996-97", "1995-96") }
+            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1951 – 2000", years: new Array("1999-00", "1998-99", "1997-98", "1996-97", "1951-96") }
         );
 
         var records = [
@@ -373,7 +373,7 @@ function fillPradhans() {
 pSel.innerHTML = "";
 var defOpt = document.createElement("option");
 defOpt.value = "ALL";
-defOpt.textContent = "सभी ग्राम प्रधान (1995 – वर्तमान)";
+defOpt.textContent = "सभी ग्राम प्रधान (1951 – वर्तमान)";
 pSel.appendChild(defOpt);
 for (var i = 0; i < pradhans.length; i++) {
 var o = document.createElement("option");
@@ -438,7 +438,7 @@ if (tenureList[i].discrepancy !== null) { sumDisc += tenureList[i].discrepancy; 
 var pObj = pradhans.find(function(p) { return p.id === pid; });
 titleEl.textContent = pObj
 ? pObj.name + " — संपूर्ण कार्यकाल योग (" + pObj.tenure + "):"
-: "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
+: "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1951 – वर्तमान):";
 document.getElementById("tot-rec").textContent = hasNum ? "₹" + sumRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
 document.getElementById("tot-util").textContent = hasNum ? "₹" + sumUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
 document.getElementById("tot-disc").textContent = hasNum ? "₹" + sumDisc.toLocaleString("en-IN") : "₹0";
