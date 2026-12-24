@@ -1,0 +1,248 @@
+cat << 'EOF' > funds.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #222; }
+    .navbar { background-color: #133c68; color: white; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: bold; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; background: white; padding: 2px; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: white; text-decoration: none; font-size: 15px; padding-bottom: 4px; }
+    .nav-links a:hover, .nav-links a.active { border-bottom: 2px solid #ffd166; font-weight: 600; }
+    .container { max-width: 1150px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h1 { color: #133c68; margin-top: 0; font-size: 24px; }
+    h2 { color: #133c68; font-size: 19px; margin-top: 26px; margin-bottom: 14px; }
+    .subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+    .summary-grid { display: flex; gap: 16px; margin-bottom: 25px; flex-wrap: wrap; }
+    .card { flex: 1; min-width: 220px; padding: 16px 20px; border-radius: 8px; border-left: 5px solid; }
+    .card.received { background: #e8f5e9; border-color: #2e7d32; }
+    .card.utilized { background: #e3f2fd; border-color: #1565c0; }
+    .card.discrepancy { background: #ffebee; border-color: #c62828; }
+    .card span { font-size: 14px; color: #444; display: block; }
+    .card strong { font-size: 24px; margin-top: 6px; display: block; }
+    .card.discrepancy strong { color: #c62828; }
+    .pradhan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .pradhan-card { border: 1px solid #d0d7de; border-top: 5px solid #133c68; border-radius: 8px; padding: 18px; background: #fafbfd; transition: box-shadow 0.15s; }
+    .pradhan-card.current-pradhan { border-top-color: #2e7d32; }
+    .pradhan-card.selected { border-color: #133c68; background: #eef4fb; box-shadow: 0 0 0 2px rgba(19,60,104,0.2); }
+    .pradhan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .pradhan-title { font-size: 19px; font-weight: bold; color: #133c68; cursor: pointer; text-decoration: underline; }
+    .status-pill { font-size: 12px; padding: 3px 9px; border-radius: 12px; font-weight: 600; }
+    .pill-current { background: #e8f5e9; color: #2e7d32; }
+    .pill-former { background: #e2e8f0; color: #475569; }
+    .pradhan-tenure { font-size: 13px; color: #555; margin-bottom: 12px; display: block; }
+    .helper-hint { font-size: 13px; color: #334155; background: #e2e8f0; padding: 8px 10px; border-radius: 6px; margin-bottom: 14px; }
+    .action-buttons { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .action-btn { flex: 1; min-width: 145px; padding: 10px 12px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; }
+    .btn-funds { background-color: #2e7d32; color: white; }
+    .btn-works { background-color: #133c68; color: white; }
+    .pradhan-stat { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #ddd; }
+    .pradhan-stat:last-child { border-bottom: none; }
+    .active-banner { background: #fff8e1; border-left: 5px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 15px; color: #78350f; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .filter-bar { display: flex; gap: 15px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; background: #f1f5f9; padding: 12px 16px; border-radius: 6px; }
+    .filter-bar select, .filter-bar button { padding: 8px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+    .filter-bar button { background: #133c68; color: white; border: none; cursor: pointer; }
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+    th { background-color: #133c68; color: white; }
+    tr:nth-child(even) { background-color: #f9fbfd; }
+    .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+    .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+    .proof-link { color: #1565c0; text-decoration: underline; font-weight: 500; display: inline-block; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      <span>ग्राम पंचायत तुमौला</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">ग्राम पंचायत</a>
+      <a href="pradhan.html">ग्राम प्रधान</a>
+      <a href="services.html">ग्राम पंचायत सेवाएं</a>
+      <a href="funds.html" class="active">विकास कार्य एवं बजट</a>
+      <a href="news.html">पंचायत समाचार</a>
+      <a href="gallery.html">गैलरी</a>
+      <a href="contact.html">संपर्क करें</a>
+      <a href="about.html">हमारे बारे में</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>ग्राम निधि एवं विकास कार्य पारदर्शिता विवरण (2016 – वर्तमान)</h1>
+    <p class="subtitle">आधिकारिक स्रोत: eGramSwaraj पोर्टल, मनरेगा MIS, सोशल ऑडिट रिपोर्ट एवं सूचना का अधिकार (RTI) अभिलेख</p>
+
+    <div class="summary-grid">
+      <div class="card received"><span>कुल प्राप्त सरकारी राशि (Total Received)</span><strong id="total-received">₹0</strong></div>
+      <div class="card utilized"><span>सत्यापित विकास व्यय (Verified Utilized)</span><strong id="total-utilized">₹0</strong></div>
+      <div class="card discrepancy"><span>विसंगति / अप्रमाणित व्यय (Discrepancy / Under Audit)</span><strong id="total-discrepancy">₹0</strong></div>
+    </div>
+
+    <h2>ग्राम प्रधान चुनें — सरकारी बजट और विकास कार्य देखें</h2>
+    <div class="pradhan-grid" id="pradhan-cards-container"></div>
+
+    <div id="details-section" class="active-banner">
+      <span id="active-banner-text"><strong>सभी कार्यकाल (2016 – वर्तमान):</strong> सभी प्राप्त सरकारी निधियों और विकास कार्यों की सूची नीचे दी गई है।</span>
+      <button onclick="resetFilters()" style="padding:6px 12px; background:#133c68; color:white; border:none; border-radius:5px; cursor:pointer;">सभी दिखाएं</button>
+    </div>
+
+    <div class="filter-bar">
+      <label for="pradhanFilter"><strong>ग्राम प्रधान:</strong></label>
+      <select id="pradhanFilter" onchange="renderTable('ALL_VIEW')"><option value="ALL">सभी ग्राम प्रधान (2016 – वर्तमान)</option></select>
+      <label for="yearFilter"><strong>वित्तीय वर्ष:</strong></label>
+      <select id="yearFilter" onchange="renderTable('ALL_VIEW')"><option value="ALL">सभी वर्ष (All Years)</option></select>
+      <button onclick="resetFilters()">फ़िल्टर हटाएं (Reset)</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ग्राम प्रधान एवं कार्यकाल</th>
+            <th>वित्तीय वर्ष एवं योजना</th>
+            <th>किया गया विकास कार्य (Development Done)</th>
+            <th>सरकारी प्राप्त राशि (₹)</th>
+            <th>उपयोग राशि (₹)</th>
+            <th>विसंगति / शेष (₹)</th>
+            <th>स्थिति एवं प्रमाण</th>
+          </tr>
+        </thead>
+        <tbody id="fund-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const pradhans = [
+      { id: "YOGESH", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", isCurrent: true },
+      { id: "SUNDER", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", isCurrent: false }
+    ];
+
+    const fundRecords = [];
+
+    function initFilters() {
+      const pSelect = document.getElementById("pradhanFilter");
+      pradhans.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name + " (" + p.tenure + ")";
+        pSelect.appendChild(opt);
+      });
+      const ySelect = document.getElementById("yearFilter");
+      const uniqueYears = [...new Set(fundRecords.map(r => r.year))].sort().reverse();
+      uniqueYears.forEach(yr => {
+        const opt = document.createElement("option");
+        opt.value = yr;
+        opt.textContent = yr;
+        ySelect.appendChild(opt);
+      });
+    }
+
+    function renderPradhanCards() {
+      const container = document.getElementById("pradhan-cards-container");
+      const selectedPradhan = document.getElementById("pradhanFilter").value;
+      container.innerHTML = "";
+      pradhans.forEach(p => {
+        const records = fundRecords.filter(r => r.pradhanId === p.id);
+        const recSum = records.reduce((acc, r) => acc + r.received, 0);
+        const utilSum = records.reduce((acc, r) => acc + r.utilized, 0);
+        const discSum = records.reduce((acc, r) => acc + r.discrepancy, 0);
+        const isSelected = selectedPradhan === p.id ? "selected" : "";
+        const cardClass = p.isCurrent ? "current-pradhan" : "";
+        const pillHtml = p.isCurrent ? '<span class="status-pill pill-current">वर्तमान (Current)</span>' : '<span class="status-pill pill-former">पूर्व (Former)</span>';
+
+        const card = document.createElement("div");
+        card.className = "pradhan-card " + cardClass + " " + isSelected;
+        card.innerHTML =
+          '<div class="pradhan-header"><div class="pradhan-title" onclick="openPradhanView(\'' + p.id + '\', \'ALL_VIEW\')">' + p.name + '</div>' + pillHtml + '</div>' +
+'कार्यकाल: ' + p.tenure + ' • (' + records.length + ' दर्ज कार्य)' +
+'नीचे दिए गए बटन पर क्लिक करके सरकारी प्राप्त धनराशि या किए गए विकास कार्य देखें:' +
+'' +
+'₹ सरकारी प्राप्त धनराशि देखें' +
+'🏗️ किए गए विकास कार्य देखें' +
+'' +
+'कुल प्राप्त सरकारी राशि:₹' + recSum.toLocaleString('en-IN') + '' +
+'सत्यापित विकास व्यय:₹' + utilSum.toLocaleString('en-IN') + '' +
+'विसंगति / अप्रमाणित:₹' + discSum.toLocaleString('en-IN') + '';
+container.appendChild(card);
+});
+}
+function openPradhanView(pradhanId, viewMode) {
+document.getElementById("pradhanFilter").value = pradhanId;
+document.getElementById("yearFilter").value = "ALL";
+renderTable(viewMode);
+document.getElementById("details-section").scrollIntoView({ behavior: "smooth" });
+}
+function resetFilters() {
+document.getElementById("pradhanFilter").value = "ALL";
+document.getElementById("yearFilter").value = "ALL";
+renderTable("ALL_VIEW");
+}
+function renderTable(viewMode) {
+const selectedPradhan = document.getElementById("pradhanFilter").value;
+const selectedYear = document.getElementById("yearFilter").value;
+const tbody = document.getElementById("fund-table-body");
+const bannerText = document.getElementById("active-banner-text");
+tbody.innerHTML = "";
+renderPradhanCards();
+const pObj = pradhans.find(p => p.id === selectedPradhan);
+if (pObj) {
+if (viewMode === "FUNDS") {
+bannerText.innerHTML = '' + pObj.name + ' (' + pObj.tenure + ') — सरकार से प्राप्त कुल धनराशि एवं योजनावार आवंटन:';
+} else if (viewMode === "WORKS") {
+bannerText.innerHTML = '' + pObj.name + ' (' + pObj.tenure + ') — कार्यकाल में कराए गए विकास कार्यों की सूची:';
+} else {
+bannerText.innerHTML = '' + pObj.name + ' (' + pObj.tenure + ') — प्राप्त सरकारी निधि एवं विकास कार्यों का संपूर्ण विवरण:';
+}
+} else {
+bannerText.innerHTML = 'सभी कार्यकाल (2016 – वर्तमान): सभी प्राप्त सरकारी निधियों और विकास कार्यों की सूची नीचे दी गई है।';
+}
+let sumRec = 0, sumUtil = 0, sumDisc = 0;
+const filtered = fundRecords.filter(r => {
+const matchPradhan = selectedPradhan === "ALL" || r.pradhanId === selectedPradhan;
+const matchYear = selectedYear === "ALL" || r.year === selectedYear;
+return matchPradhan && matchYear;
+});
+if (filtered.length === 0) {
+tbody.innerHTML = 'चयनित फ़िल्टर के लिए कोई रिकॉर्ड उपलब्ध नहीं है।';
+} else {
+filtered.forEach(item => {
+sumRec += item.received;
+sumUtil += item.utilized;
+sumDisc += item.discrepancy;
+const pradhanObj = pradhans.find(p => p.id === item.pradhanId);
+const badgeClass = item.isIssue ? "badge-warn" : "badge-ok";
+const discColor = item.discrepancy > 0 ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+const fundHighlight = viewMode === "FUNDS" ? "background:#e8f5e9; font-weight:bold;" : "";
+const workHighlight = viewMode === "WORKS" ? "background:#eef4fb; font-weight:600;" : "";
+tbody.innerHTML +=
+'' +
+'' + (pradhanObj ? pradhanObj.name : '') + '
+' + (pradhanObj ? pradhanObj.tenure : '') + '' +
+'' + item.year + '
+' + item.scheme + '' +
+'' + item.work + '' +
+'₹' + item.received.toLocaleString('en-IN') + '' +
+'₹' + item.utilized.toLocaleString('en-IN') + '' +
+'₹' + item.discrepancy.toLocaleString('en-IN') + '' +
+'' + item.status + '
+दस्तावेज़ देखें' +
+'';
+});
+}
+document.getElementById("total-received").innerText = "₹" + sumRec.toLocaleString('en-IN');
+document.getElementById("total-utilized").innerText = "₹" + sumUtil.toLocaleString('en-IN');
+document.getElementById("total-discrepancy").innerText = "₹" + sumDisc.toLocaleString('en-IN');
+}
+initFilters();
+renderTable("ALL_VIEW");
+
+
+
+EOF

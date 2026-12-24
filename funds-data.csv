@@ -1,0 +1,3 @@
+pradhan_id,year,scheme,work,received,utilized,discrepancy,status,is_issue,proof_file
+YOGESH,2025-26,15वाँ वित्त आयोग,यहाँ वास्तविक विकास कार्य का नाम लिखें,0,0,0,डेटा अपडेट किया जा रहा है,no,docs/sample.pdf
+SUNDER,2016-17,14वाँ वित्त आयोग एवं राज्य वित्त (eGramSwaraj वार्षिक सार),वित्तीय वर्ष 2016-17 कुल पंचायत प्राप्ति एवं व्यय (स्रोत: eGramSwaraj),2220444,1879905,0,आधिकारिक सार उपलब्ध (कार्यवार विवरण लंबित),no,https://egramswaraj.gov.in
