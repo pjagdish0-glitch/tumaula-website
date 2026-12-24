@@ -221,16 +221,16 @@ cat << 'EOF' > funds.html
     </main>
 
     <script>
-        var pradhans = [
-            { id: "P6", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", years: ["2026-27", "2025-26", "2024-25", "2023-24", "2022-23"] },
-            { id: "P5", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", years: ["2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"] },
-            { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: ["2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11"] },
-            { id: "P3", name: "श्री सुमेर सिंह (Shri Sumer Singh)", tenure: "2005 – 2010", years: ["2009-10", "2008-09", "2007-08", "2006-07", "2005-06"] },
-            { id: "P2", name: "श्री इंद्रजीत (Shri Inderjeet)", tenure: "2000 – 2005", years: ["2004-05", "2003-04", "2002-03", "2001-02", "2000-01"] },
-            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: ["1999-00", "1998-99", "1997-98", "1996-97", "1995-96"] }
-        ];
+        var pradhans = new Array(
+            { id: "P6", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", years: new Array("2026-27", "2025-26", "2024-25", "2023-24", "2022-23") },
+            { id: "P5", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", years: new Array("2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17") },
+            { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: new Array("2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11") },
+            { id: "P3", name: "श्री सुमेर सिंह (Shri Sumer Singh)", tenure: "2005 – 2010", years: new Array("2009-10", "2008-09", "2007-08", "2006-07", "2005-06") },
+            { id: "P2", name: "श्री इंद्रजीत (Shri Inderjeet)", tenure: "2000 – 2005", years: new Array("2004-05", "2003-04", "2002-03", "2001-02", "2000-01") },
+            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: new Array("1999-00", "1998-99", "1997-98", "1996-97", "1995-96") }
+        );
 
-        var records = [
+        var records = new Array(
             {
                 pradhanId: "P6",
                 year: "2025-26",
@@ -248,8 +248,8 @@ cat << 'EOF' > funds.html
                 year: "2024-25",
                 scheme: "15वाँ वित्त आयोग एवं मनरेगा",
                 work: "वित्तीय वर्ष 2024-25 विकास कार्य एवं भुगतान विवरण",
-                received: null,
-                utilized: null,
+received: null,
+utilized: null,
 discrepancy: null,
 status: "सरकारी पोर्टल पर उपलब्ध",
 badge: "info",
@@ -267,7 +267,7 @@ status: "आधिकारिक सार सत्यापित",
 badge: "ok",
 url: "https://egramswaraj.gov.in"
 }
-];
+);
 var pSel = document.getElementById("pradhanSelect");
 var ySel = document.getElementById("yearSelect");
 var rBtn = document.getElementById("resetButton");
@@ -290,7 +290,7 @@ var defOpt = document.createElement("option");
 defOpt.value = "ALL";
 defOpt.textContent = "सभी वर्ष (All Years)";
 ySel.appendChild(defOpt);
-var list = [];
+var list = new Array();
 if (pid === "ALL") {
 for (var i = 0; i < pradhans.length; i++) {
 list = list.concat(pradhans[i].years);
