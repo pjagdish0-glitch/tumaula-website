@@ -132,25 +132,25 @@ cd ~/tumaula-website && mkdir -p images/gallery && cat << 'EOF' > gallery.html
 
     <script>
         var galleryItems = [
-            {
-                type: "PHOTO",
-                src: "images/gallery/bhoomiya-dada-photo.jpg",
-                title: "भूमिया दादा मंदिर — ग्राम पंचायत तुमौला",
-                date: "दिसंबर 2026 • धार्मिक एवं सांस्कृतिक स्थल"
-            },
-            {
-                type: "VIDEO",
-                src: "images/gallery/bhadarwan-dham-video.mov",
-                title: "भद्रवन धाम — ग्राम पंचायत तुमौला दर्शन",
-                date: "दिसंबर 2026 • वीडियो झलक"
-            },
-            {
-                type: "PHOTO",
-                src: "images/logo.png",
-                title: "ग्राम पंचायत तुमौला — आधिकारिक प्रतीक चिह्न",
-                date: "ग्राम पंचायत तुमौला, छाता, मथुरा"
-            }
-        ];
+    {
+        "type": "PHOTO",
+        "src": "images/gallery/bhoomiya-dada-photo.jpg",
+        "title": "भूमिया दादा मंदिर — ग्राम पंचायत तुमौला",
+        "date": "दिसंबर 2026 • धार्मिक एवं सांस्कृतिक स्थल"
+    },
+    {
+        "type": "VIDEO",
+        "src": "images/gallery/bhadarwan-dham-video.mov",
+        "title": "भद्रवन धाम — ग्राम पंचायत तुमौला दर्शन",
+        "date": "दिसंबर 2026 • वीडियो झलक"
+    },
+    {
+        "type": "PHOTO",
+        "src": "images/logo.png",
+        "title": "ग्राम पंचायत तुमौला — आधिकारिक प्रतीक चिह्न",
+        "date": "ग्राम पंचायत तुमौला, छाता, मथुरा"
+    }
+];
 
         function renderGallery(filterType) {
             var grid = document.getElementById("galleryGrid");
