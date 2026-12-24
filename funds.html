@@ -6,31 +6,130 @@
     <title>विकास कार्य एवं बजट - ग्राम पंचायत तुमौला</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .funds-box { background: #ffffff; border-radius: 10px; padding: 25px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: left; }
-        .funds-box h1 { color: #133c68; margin-top: 0; font-size: 24px; margin-bottom: 8px; }
-        .funds-sub { color: #555; font-size: 14px; margin-bottom: 18px; }
-        .gov-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #f1f5f9; padding: 12px 16px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 22px; }
-        .gov-links span { font-weight: bold; color: #133c68; font-size: 14px; }
-        .gov-btn { display: inline-block; padding: 8px 14px; background: #133c68; color: #ffffff !important; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; }
-        .gov-btn.green { background: #2e7d32; }
-        .tenure-title { font-size: 17px; font-weight: bold; color: #133c68; margin-bottom: 12px; }
-        .summary-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-        .sum-card { flex: 1; min-width: 220px; padding: 16px 20px; border-radius: 8px; border-left: 5px solid; }
+        .funds-box {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        .funds-box h1 {
+            color: #133c68;
+            margin-top: 0;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .funds-sub {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .gov-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 22px;
+        }
+        .gov-links span {
+            font-weight: bold;
+            color: #133c68;
+            font-size: 14px;
+        }
+        .gov-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #133c68;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .gov-btn.green {
+            background: #2e7d32;
+        }
+        .tenure-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #133c68;
+            margin-bottom: 12px;
+        }
+        .summary-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .sum-card {
+            flex: 1;
+            min-width: 220px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
         .sum-card.rec { background: #e8f5e9; border-color: #2e7d32; }
         .sum-card.util { background: #e3f2fd; border-color: #1565c0; }
         .sum-card.disc { background: #ffebee; border-color: #c62828; }
         .sum-card span { font-size: 14px; color: #333; display: block; }
         .sum-card strong { font-size: 24px; margin-top: 6px; display: block; }
         .sum-card.disc strong { color: #c62828; }
-        .filter-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; background: #eef4fb; padding: 14px 18px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; }
-        .filter-row label { font-weight: bold; color: #133c68; font-size: 15px; }
-        .filter-row select, .filter-row button { padding: 8px 14px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 14px; background: #fff; }
-        .filter-row button { background: #133c68; color: #fff; border: none; cursor: pointer; font-weight: bold; }
-        .tbl-wrap { overflow-x: auto; }
-        .funds-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-        .funds-tbl th, .funds-tbl td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
-        .funds-tbl th { background: #133c68; color: #fff; }
-        .funds-tbl tr:nth-child(even) { background: #f9fbfd; }
+        .filter-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #eef4fb;
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+        }
+        .filter-row label {
+            font-weight: bold;
+            color: #133c68;
+            font-size: 15px;
+        }
+        .filter-row select, .filter-row button {
+            padding: 8px 14px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .filter-row button {
+            background: #133c68;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tbl-wrap {
+            overflow-x: auto;
+        }
+        .funds-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .funds-tbl th, .funds-tbl td {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+        .funds-tbl th {
+            background: #133c68;
+            color: #fff;
+        }
+        .funds-tbl tr:nth-child(even) {
+            background: #f9fbfd;
+        }
         .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
         .badge-info { background: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
         .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
@@ -38,6 +137,7 @@
     </style>
 </head>
 <body>
+
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand">
@@ -71,16 +171,31 @@
 
             <div class="tenure-title" id="tenure-title">सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):</div>
             <div class="summary-row">
-                <div class="sum-card rec"><span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span><strong id="tot-rec">₹0</strong></div>
-                <div class="sum-card util"><span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल योग)</span><strong id="tot-util">₹0</strong></div>
-                <div class="sum-card disc"><span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल योग)</span><strong id="tot-disc">₹0</strong></div>
+                <div class="sum-card rec">
+                    <span>कुल प्राप्त सरकारी राशि (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-rec">₹0</strong>
+                </div>
+                <div class="sum-card util">
+                    <span>सत्यापित विकास व्यय (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-util">₹0</strong>
+                </div>
+                <div class="sum-card disc">
+                    <span>विसंगति / अप्रमाणित व्यय (संपूर्ण कार्यकाल योग)</span>
+                    <strong id="tot-disc">₹0</strong>
+                </div>
             </div>
 
             <div class="filter-row">
                 <label for="pradhanSelect">ग्राम प्रधान चुनें:</label>
-                <select id="pradhanSelect"><option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option></select>
+                <select id="pradhanSelect">
+                    <option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>
+                </select>
+
                 <label for="yearSelect">वित्तीय वर्ष चुनें (नीचे सूची फ़िल्टर करें):</label>
-                <select id="yearSelect"><option value="ALL">सभी वर्ष (All Years)</option></select>
+                <select id="yearSelect">
+                    <option value="ALL">सभी वर्ष (All Years)</option>
+                </select>
+
                 <button type="button" id="resetButton">सभी दिखाएं (Reset)</button>
             </div>
 
@@ -102,3 +217,155 @@
             </div>
         </div>
     </main>
+
+    <script>
+        var pradhans = new Array(
+            { id: "P6", name: "श्री योगेश कुमार (Shri Yogesh Kumar)", tenure: "2022 – वर्तमान", years: new Array("2026-27", "2025-26", "2024-25", "2023-24", "2022-23") },
+            { id: "P5", name: "श्री सुंदर सिंह (Shri Sunder Singh)", tenure: "2016 – 2021", years: new Array("2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17") },
+            { id: "P4", name: "श्री हरि सिंह (Shri Hari Singh)", tenure: "2010 – 2015", years: new Array("2015-16", "2014-15", "2013-14", "2012-13", "2011-12", "2010-11") },
+            { id: "P3", name: "श्री सुमेर सिंह (Shri Sumer Singh)", tenure: "2005 – 2010", years: new Array("2009-10", "2008-09", "2007-08", "2006-07", "2005-06") },
+            { id: "P2", name: "श्री इंद्रजीत (Shri Inderjeet)", tenure: "2000 – 2005", years: new Array("2004-05", "2003-04", "2002-03", "2001-02", "2000-01") },
+            { id: "P1", name: "श्री जुगन सिंह (Shri Jugan Singh)", tenure: "1995 – 2000", years: new Array("1999-00", "1998-99", "1997-98", "1996-97", "1995-96") }
+        );
+
+        var records = new Array(
+            {
+                pradhanId: "P6",
+                year: "2025-26",
+                scheme: "15वाँ वित्त आयोग एवं मनरेगा",
+                work: "कार्यवार विवरण एवं वाउचर देखने हेतु सरकारी पोर्टल लिंक पर क्लिक करें",
+                received: null,
+                utilized: null,
+                discrepancy: null,
+                status: "सरकारी पोर्टल पर उपलब्ध",
+                badge: "info",
+                url: "https://egramswaraj.gov.in"
+            },
+            {
+                pradhanId: "P6",
+                year: "2024-25",
+                scheme: "15वाँ वित्त आयोग एवं मनरेगा",
+                work: "वित्तीय वर्ष 2024-25 विकास कार्य एवं भुगतान विवरण",
+received: null,
+utilized: null,
+discrepancy: null,
+status: "सरकारी पोर्टल पर उपलब्ध",
+badge: "info",
+url: "https://egramswaraj.gov.in"
+},
+{
+pradhanId: "P5",
+year: "2016-17",
+scheme: "14वाँ वित्त आयोग एवं राज्य वित्त (eGramSwaraj आधिकारिक सार)",
+work: "वित्तीय वर्ष 2016-17 कुल पंचायत प्राप्ति एवं व्यय (स्रोत: eGramSwaraj)",
+received: 2220444,
+utilized: 1879905,
+discrepancy: 0,
+status: "आधिकारिक सार सत्यापित",
+badge: "ok",
+url: "https://egramswaraj.gov.in"
+}
+);
+var pSel = document.getElementById("pradhanSelect");
+var ySel = document.getElementById("yearSelect");
+var rBtn = document.getElementById("resetButton");
+function fillPradhans() {
+pSel.innerHTML = "";
+var defOpt = document.createElement("option");
+defOpt.value = "ALL";
+defOpt.textContent = "सभी ग्राम प्रधान (1995 – वर्तमान)";
+pSel.appendChild(defOpt);
+for (var i = 0; i < pradhans.length; i++) {
+var o = document.createElement("option");
+o.value = pradhans[i].id;
+o.textContent = pradhans[i].name + " (" + pradhans[i].tenure + ")";
+pSel.appendChild(o);
+}
+}
+function fillYears(pid) {
+ySel.innerHTML = "";
+var defOpt = document.createElement("option");
+defOpt.value = "ALL";
+defOpt.textContent = "सभी वर्ष (All Years)";
+ySel.appendChild(defOpt);
+var list = new Array();
+if (pid === "ALL") {
+for (var i = 0; i < pradhans.length; i++) {
+list = list.concat(pradhans[i].years);
+}
+} else {
+for (var j = 0; j < pradhans.length; j++) {
+if (pradhans[j].id === pid) {
+list = pradhans[j].years;
+break;
+}
+}
+}
+for (var k = 0; k < list.length; k++) {
+var o = document.createElement("option");
+o.value = list[k];
+o.textContent = list[k];
+ySel.appendChild(o);
+}
+}
+function fmt(val) {
+if (val === null || val === undefined) return "पोर्टल पर देखें";
+return "₹" + Number(val).toLocaleString("en-IN");
+}
+function render() {
+var pid = pSel.value;
+var yr = ySel.value;
+var tbody = document.getElementById("recordsBody");
+var titleEl = document.getElementById("tenure-title");
+tbody.innerHTML = "";
+var tenureList = pid === "ALL" ? records : records.filter(function(r) { return r.pradhanId === pid; });
+var sumRec = 0, sumUtil = 0, sumDisc = 0, hasNum = false;
+for (var i = 0; i < tenureList.length; i++) {
+if (tenureList[i].received !== null) { sumRec += tenureList[i].received; hasNum = true; }
+if (tenureList[i].utilized !== null) { sumUtil += tenureList[i].utilized; hasNum = true; }
+if (tenureList[i].discrepancy !== null) { sumDisc += tenureList[i].discrepancy; hasNum = true; }
+}
+var pObj = pradhans.find(function(p) { return p.id === pid; });
+titleEl.textContent = pObj
+? pObj.name + " — संपूर्ण कार्यकाल योग (" + pObj.tenure + "):"
+: "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
+document.getElementById("tot-rec").textContent = hasNum ? "₹" + sumRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("tot-util").textContent = hasNum ? "₹" + sumUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("tot-disc").textContent = hasNum ? "₹" + sumDisc.toLocaleString("en-IN") : "₹0";
+var filtered = records.filter(function(r) {
+return (pid === "ALL" || r.pradhanId === pid) && (yr === "ALL" || r.year === yr);
+});
+if (filtered.length === 0) {
+                var emptyTr = document.createElement("tr");
+                emptyTr.innerHTML = '<td colspan="7" style="text-align:center; padding:20px;">इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है — <a href="https://egramswaraj.gov.in" target="_blank" rel="noopener" style="color:#1565c0; font-weight:bold;">eGramSwaraj पोर्टल खोलें ↗</a></td>';
+                tbody.appendChild(emptyTr);
+            } else {
+                for (var j = 0; j < filtered.length; j++) {
+                    var item = filtered[j];
+                    var pr = pradhans.find(function(p) { return p.id === item.pradhanId; });
+                    var bClass = item.badge === "warn" ? "badge-warn" : (item.badge === "ok" ? "badge-ok" : "badge-info");
+                    var dColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
+                    var tr = document.createElement("tr");
+                    tr.innerHTML =
+                        '<td><strong>' + (pr ? pr.name : '') + '</strong><br><small style="color:#555;">' + (pr ? pr.tenure : '') + '</small></td>' +
+                        '<td><strong>' + item.year + '</strong><br><small style="color:#555;">' + item.scheme + '</small></td>' +
+                        '<td>' + item.work + '</td>' +
+                        '<td>' + fmt(item.received) + '</td>' +
+                        '<td>' + fmt(item.utilized) + '</td>' +
+                        '<td style="' + dColor + '">' + fmt(item.discrepancy) + '</td>' +
+                        '<td><span class="' + bClass + '">' + item.status + '</span><br><a href="' + item.url + '" target="_blank" rel="noopener" style="color:#1565c0; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">सरकारी पोर्टल पर खोलें ↗</a></td>';
+                    tbody.appendChild(tr);
+                }
+            }
+        }
+
+        pSel.addEventListener("change", function() { fillYears(pSel.value); render(); });
+        ySel.addEventListener("change", render);
+        rBtn.addEventListener("click", function() { pSel.value = "ALL"; fillYears("ALL"); render(); });
+
+        fillPradhans();
+        fillYears("ALL");
+        render();
+    </script>
+</body>
+</html>
