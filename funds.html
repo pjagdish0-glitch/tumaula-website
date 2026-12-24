@@ -172,8 +172,13 @@
     const resetBtn = document.getElementById("resetBtn");
 
     function populatePradhans() {
-      pSelect.innerHTML = '<option value="ALL">सभी ग्राम प्रधान (1995 – वर्तमान)</option>';
-      pradhans.forEach(p => {
+      pSelect.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "सभी ग्राम प्रधान (1995 – वर्तमान)";
+      pSelect.appendChild(allOpt);
+
+      pradhans.forEach(function(p) {
         const opt = document.createElement("option");
         opt.value = p.id;
         opt.textContent = p.name + " (" + p.tenure + ")";
@@ -182,15 +187,23 @@
     }
 
     function populateYears(pradhanId) {
-      ySelect.innerHTML = '<option value="ALL">सभी वर्ष (All Years)</option>';
+      ySelect.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "सभी वर्ष (All Years)";
+      ySelect.appendChild(allOpt);
+
       let yearsList = [];
       if (pradhanId === "ALL") {
-        pradhans.forEach(p => { yearsList = yearsList.concat(p.years); });
+        pradhans.forEach(function(p) {
+          yearsList = yearsList.concat(p.years);
+        });
       } else {
-        const pObj = pradhans.find(p => p.id === pradhanId);
+        const pObj = pradhans.find(function(p) { return p.id === pradhanId; });
         if (pObj) yearsList = pObj.years;
       }
-      yearsList.forEach(yr => {
+
+      yearsList.forEach(function(yr) {
         const opt = document.createElement("option");
         opt.value = yr;
         opt.textContent = yr;
@@ -212,38 +225,45 @@
 
       const tenureRecords = selectedPradhan === "ALL"
         ? fundRecords
-        : fundRecords.filter(r => r.pradhanId === selectedPradhan);
+        : fundRecords.filter(function(r) { return r.pradhanId === selectedPradhan; });
 
-      let tenureRec = 0, tenureUtil = 0, tenureDisc = 0, hasNumbers = false;
-      tenureRecords.forEach(item => {
-        if (item.received !== null) { tenureRec += item.received; hasNumbers = true; }
-        if (item.utilized !== null) { tenureUtil += item.utilized; hasNumbers = true; }
-        if (item.discrepancy !== null) { tenureDisc += item.discrepancy; hasNumbers = true; }
-      });
+      let tenureRec = 0;
+      let tenureUtil = 0;
+      let tenureDisc = 0;
+      let hasNumbers = false;
 
-      const selectedPradhanObj = pradhans.find(p => p.id === selectedPradhan);
-      summaryTitle.innerText = selectedPradhanObj
-? selectedPradhanObj.name + " — संपूर्ण कार्यकाल योग (" + selectedPradhanObj.tenure + "):"
-: "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
-document.getElementById("total-received").innerText = hasNumbers ? "₹" + tenureRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
-document.getElementById("total-utilized").innerText = hasNumbers ? "₹" + tenureUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
-document.getElementById("total-discrepancy").innerText = hasNumbers ? "₹" + tenureDisc.toLocaleString("en-IN") : "₹0";
-const filtered = fundRecords.filter(r => {
+      tenureRecords.forEach(function(item) {
+if (item.received !== null) { tenureRec += item.received; hasNumbers = true; }
+if (item.utilized !== null) { tenureUtil += item.utilized; hasNumbers = true; }
+if (item.discrepancy !== null) { tenureDisc += item.discrepancy; hasNumbers = true; }
+});
+const selectedPradhanObj = pradhans.find(function(p) { return p.id === selectedPradhan; });
+if (selectedPradhanObj) {
+summaryTitle.textContent = selectedPradhanObj.name + " — संपूर्ण कार्यकाल योग (" + selectedPradhanObj.tenure + "):";
+} else {
+summaryTitle.textContent = "सभी ग्राम प्रधान — संपूर्ण कार्यकाल योग (1995 – वर्तमान):";
+}
+document.getElementById("total-received").textContent = hasNumbers ? "₹" + tenureRec.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("total-utilized").textContent = hasNumbers ? "₹" + tenureUtil.toLocaleString("en-IN") : "पोर्टल पर देखें";
+document.getElementById("total-discrepancy").textContent = hasNumbers ? "₹" + tenureDisc.toLocaleString("en-IN") : "₹0";
+const filtered = fundRecords.filter(function(r) {
 const matchPradhan = selectedPradhan === "ALL" || r.pradhanId === selectedPradhan;
 const matchYear = selectedYear === "ALL" || r.year === selectedYear;
 return matchPradhan && matchYear;
 });
 if (filtered.length === 0) {
 const tr = document.createElement("tr");
-tr.innerHTML =
-'' +
-'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है। सीधे सरकारी रिकॉर्ड देखने हेतु ' +
-'eGramSwaraj पोर्टल खोलें ↗' +
-'';
+const td = document.createElement("td");
+td.colSpan = 7;
+td.style.textAlign = "center";
+td.style.padding = "20px";
+td.style.color = "#555";
+td.innerHTML = 'इस वित्तीय वर्ष का विवरण अभी स्थानीय डेटाबेस में दर्ज नहीं है। सीधे सरकारी रिकॉर्ड देखने हेतु eGramSwaraj पोर्टल खोलें ↗';
+tr.appendChild(td);
 tbody.appendChild(tr);
 } else {
-filtered.forEach(item => {
-const pObj = pradhans.find(p => p.id === item.pradhanId);
+filtered.forEach(function(item) {
+const pObj = pradhans.find(function(p) { return p.id === item.pradhanId; });
 const badgeClass = item.badgeType === "warn" ? "badge-warn" : (item.badgeType === "ok" ? "badge-ok" : "badge-info");
 const discColor = (item.discrepancy && item.discrepancy > 0) ? "color:#c62828; font-weight:bold;" : "color:#2e7d32;";
 const tr = document.createElement("tr");
@@ -262,12 +282,12 @@ tbody.appendChild(tr);
 });
 }
 }
-pSelect.addEventListener("change", () => {
+pSelect.addEventListener("change", function() {
 populateYears(pSelect.value);
 renderTable();
 });
 ySelect.addEventListener("change", renderTable);
-resetBtn.addEventListener("click", () => {
+resetBtn.addEventListener("click", function() {
 pSelect.value = "ALL";
 populateYears("ALL");
 renderTable();
@@ -275,6 +295,4 @@ renderTable();
 populatePradhans();
 populateYears("ALL");
 renderTable();
-
-
 
