@@ -1,0 +1,26 @@
+{
+  "name": "ग्राम पंचायत तुमौला - मथुरा, उत्तर प्रदेश",
+  "short_name": "ग्राम पंचायत तुमौला",
+  "description": "ग्राम पंचायत तुमौला (छाता, मथुरा) का आधिकारिक ई-ग्राम पंचायत एवं नागरिक सेवा मोबाइल ऐप",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#144272",
+  "theme_color": "#144272",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

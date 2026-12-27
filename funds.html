@@ -135,6 +135,12 @@
         .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
         .portal-link { color: #1565c0; text-decoration: underline; font-weight: 600; display: inline-block; margin-top: 5px; }
     </style>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#144272">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ग्राम पंचायत तुमौला">
+    <link rel="apple-touch-icon" href="/images/logo.png">
 </head>
 <body>
 
@@ -509,6 +515,13 @@ if (filtered.length === 0) {
         }
         updateISTClock();
         setInterval(updateISTClock, 1000);
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
     </script>
 </body>
 </html>

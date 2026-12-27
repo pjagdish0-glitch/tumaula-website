@@ -7,7 +7,7 @@ IMAGE="tumaula-website:$TAG"
 echo "1/4 Transferring files to devops-node-1..."
 multipass exec devops-node-1 -- rm -rf /home/ubuntu/tumaula-website
 multipass exec devops-node-1 -- mkdir -p /home/ubuntu/tumaula-website
-multipass transfer -r Dockerfile *.html style.css images devops-node-1:/home/ubuntu/tumaula-website/
+multipass transfer -r Dockerfile *.html style.css manifest.json sw.js images devops-node-1:/home/ubuntu/tumaula-website/
 
 echo "2/4 Building $IMAGE on devops-node-1..."
 multipass exec devops-node-1 -- bash -c "cd ~/tumaula-website && docker build -t $IMAGE . && docker save $IMAGE -o web.tar && sudo k3s ctr -n k8s.io images import web.tar"
