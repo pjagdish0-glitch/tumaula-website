@@ -31,13 +31,16 @@ body {
 }
 
 .brand {
-    color: #ffffff;
+    color: #ffd166;
+    font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
     text-decoration: none;
-    font-size: 1.15rem;
-    letter-spacing: 0.3px;
+    font-size: 1.25rem;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     white-space: nowrap;
     flex-shrink: 0;
 }
