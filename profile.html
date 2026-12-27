@@ -117,14 +117,14 @@
     <script>
         function updateISTClock() {
             const now = new Date();
-            const dayStr = now.toLocaleDateString('en-IN', {
+            const dayStr = now.toLocaleDateString('hi-IN', {
                 timeZone: 'Asia/Kolkata',
-                weekday: 'short'
+                weekday: 'long'
             });
-            const dateStr = now.toLocaleDateString('en-IN', {
+            const dateStr = now.toLocaleDateString('hi-IN', {
                 timeZone: 'Asia/Kolkata',
                 day: '2-digit',
-                month: 'short',
+                month: 'long',
                 year: 'numeric'
             });
             const timeStr = now.toLocaleTimeString('en-IN', {
