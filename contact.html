@@ -79,10 +79,13 @@
         </section>
             <div class="back-home-wrapper"><a href="index.html" class="back-home-btn">&larr; Back to Home</a></div>
     </main>
-
     <script>
         function updateISTClock() {
             const now = new Date();
+            const dayStr = now.toLocaleDateString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                weekday: 'short'
+            });
             const dateStr = now.toLocaleDateString('en-IN', {
                 timeZone: 'Asia/Kolkata',
                 day: '2-digit',
@@ -97,7 +100,7 @@
                 hour12: true
             });
             const el = document.getElementById('liveDateTime');
-            if (el) el.textContent = dateStr + ' | ' + timeStr;
+            if (el) el.textContent = dayStr + ', ' + dateStr + ' (' + timeStr + ')';
         }
         updateISTClock();
         setInterval(updateISTClock, 1000);

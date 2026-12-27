@@ -481,6 +481,10 @@ if (filtered.length === 0) {
     <script>
         function updateISTClock() {
             const now = new Date();
+            const dayStr = now.toLocaleDateString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                weekday: 'short'
+            });
             const dateStr = now.toLocaleDateString('en-IN', {
                 timeZone: 'Asia/Kolkata',
                 day: '2-digit',
@@ -495,7 +499,7 @@ if (filtered.length === 0) {
                 hour12: true
             });
             const el = document.getElementById('liveDateTime');
-            if (el) el.textContent = dateStr + ' | ' + timeStr;
+            if (el) el.textContent = dayStr + ', ' + dateStr + ' (' + timeStr + ')';
         }
         updateISTClock();
         setInterval(updateISTClock, 1000);
