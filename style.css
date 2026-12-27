@@ -96,7 +96,7 @@ body {
     background: linear-gradient(135deg, #144272 0%, #1b5ec2 100%);
     color: #ffffff;
     border-bottom: 5px solid #28a745;
-    padding: 36px 30px;
+    padding: 16px 20px;
     text-align: center;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
 }
