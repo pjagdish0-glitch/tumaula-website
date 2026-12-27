@@ -11,6 +11,34 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ग्राम पंचायत तुमौला">
     <link rel="apple-touch-icon" href="/images/logo.png">
+    <style>
+        .quote-banner {
+            position: relative !important;
+        }
+        .hero-left-clock {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            min-width: 155px;
+            z-index: 2;
+        }
+        @media (max-width: 820px) {
+            .hero-left-clock {
+                position: static;
+                transform: none;
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -37,6 +65,12 @@
         
         <!-- Motivational Quote Banner -->
         <section class="quote-banner">
+        <div class="hero-left-clock" aria-label="वर्तमान दिन, तिथि एवं समय">
+            <div style="font-size: 1.4rem; line-height: 1; margin-bottom: 4px;">🕒</div>
+            <div id="heroClockDow" style="font-size: 0.85rem; font-weight: 700; color: #ffd166;"></div>
+            <div id="heroClockDate" style="font-size: 0.78rem; color: #f8fafc; margin-top: 2px;"></div>
+            <div id="heroClockTime" style="font-size: 0.85rem; font-weight: 600; color: #ffffff; margin-top: 3px; font-variant-numeric: tabular-nums;"></div>
+        </div>
             <div style="margin-bottom: 8px; text-align: center;">
                 <div style="font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', -apple-system, sans-serif; font-size: 1.1rem; font-weight: 600; color: #ffd166; letter-spacing: 0.5px;">
                     🙏 ग्राम पंचायत तुमौला के आधिकारिक पोर्टल पर आपका हार्दिक स्वागत है
@@ -159,6 +193,22 @@
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
         }
+    </script>
+    <script>
+        function updateHeroLeftClock() {
+            const now = new Date();
+            const dow = now.toLocaleDateString('hi-IN', { timeZone: 'Asia/Kolkata', weekday: 'long' });
+            const date = now.toLocaleDateString('hi-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'long', year: 'numeric' });
+            const time = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            const elDow = document.getElementById('heroClockDow');
+            const elDate = document.getElementById('heroClockDate');
+            const elTime = document.getElementById('heroClockTime');
+            if (elDow) elDow.textContent = dow;
+            if (elDate) elDate.textContent = date;
+            if (elTime) elTime.textContent = time;
+        }
+        updateHeroLeftClock();
+        setInterval(updateHeroLeftClock, 1000);
     </script>
 </body>
 </html>
