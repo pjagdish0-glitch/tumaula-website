@@ -22,15 +22,13 @@ body {
 }
 
 .nav-container {
-    width: 100%;
-    max-width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 10px;
+    padding: 0 16px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    flex-wrap: nowrap;
-    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .brand {
@@ -59,15 +57,16 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 7px;
-    flex-wrap: nowrap;
+    justify-content: center;
     align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
 }
 
 .nav-links a {
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.73rem;
+    font-size: 0.88rem;
     white-space: nowrap;
     transition: opacity 0.2s;
 }
