@@ -24,7 +24,7 @@ body {
     margin: 0 auto;
     padding: 0 16px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
     gap: 14px;
@@ -223,7 +223,7 @@ body {
     border-bottom: 5px solid #28a745;
     padding: 24px 28px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
@@ -313,7 +313,7 @@ body {
 .nav-container {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 }
 
 .nav-links {
