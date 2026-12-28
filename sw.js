@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tumaula-gp-v2';
+const CACHE_NAME = 'tumaula-gp-v6';
 const URLS_TO_CACHE = [
   '/',
   '/index.html',
