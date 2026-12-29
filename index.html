@@ -142,21 +142,27 @@
             </div>
         </section>
 
-        <!-- 5. Mobile App Installation Guide (Android & iPhone) -->
-        <section style="background: #f0fdf4; padding: 12px 16px; border-radius: 6px; margin: 12px 0; border: 1px solid #bbf7d0;">
-            <h3 style="color: #14532d; font-size: 0.95rem; margin-bottom: 8px; text-align: center;">📲 ग्राम पंचायत तुमौला मोबाइल ऐप अपने फोन में इंस्टॉल करें (निःशुल्क)</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; font-size: 0.8rem; color: #1f2937;">
-                <div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #16a34a;">
-                    <div style="font-weight: bold; color: #15803d; margin-bottom: 4px;">🤖 Android (Chrome ब्राउज़र):</div>
-                    <div>1. Chrome में <strong>tumaulagrampanchayat.in</strong> खोलें।</div>
-                    <div>2. ऊपर दाईं ओर <strong>⋮ (3 डॉट्स)</strong> दबाएं → <strong>"Install app" / "Add to Home screen"</strong> चुनें।</div>
-                    <div>3. होम स्क्रीन पर <strong>ग्राम पंचायत तुमौला</strong> ऐप आइकन जुड़ जाएगा।</div>
+                <!-- 5. Universal QR Scanner & 1-Tap App Install (Android & iOS) -->
+        <section style="background: #f0fdf4; padding: 14px 16px; border-radius: 8px; margin: 12px 0; border: 1px solid #bbf7d0; text-align: center;">
+            <h3 style="color: #14532d; font-size: 0.98rem; margin-bottom: 6px;">📲 QR कोड स्कैन करें या एक क्लिक में ऐप इंस्टॉल करें (Android & iPhone)</h3>
+            <p style="font-size: 0.8rem; color: #334155; margin: 0 0 12px 0;">
+                अपने Android या iPhone कैमरे से नीचे दिए गए QR कोड को स्कैन करें या नीचे दिए गए बटन दबाकर सीधे ऐप इंस्टॉल करें।
+            </p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px;">
+                <div style="background: #ffffff; padding: 10px; border-radius: 10px; border: 2px solid #16a34a; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <img src="images/qr-app.png" alt="ग्राम पंचायत तुमौला QR Scanner (Android & iOS)" style="width: 140px; height: 140px; display: block;" />
+                    <div style="font-size: 0.72rem; font-weight: 700; color: #144272; margin-top: 6px;">Android & iPhone Scanner</div>
                 </div>
-                <div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #144272;">
-                    <div style="font-weight: bold; color: #144272; margin-bottom: 4px;">🍎 iPhone / iPad (Safari ब्राउज़र):</div>
-                    <div>1. Safari में <strong>tumaulagrampanchayat.in</strong> खोलें।</div>
-                    <div>2. नीचे <strong>••• (More) → Share</strong> दबाएं → <strong>"Add to Home Screen"</strong> चुनें।</div>
-                    <div>3. ऊपर दाईं ओर <strong>Add</strong> दबाएं — ऐप होम स्क्रीन पर आ जाएगा।</div>
+                <div style="max-width: 290px; width: 100%; display: flex; flex-direction: column; gap: 10px;">
+                    <button id="androidInstallBtn" type="button" style="background: #16a34a; color: #ffffff; border: none; padding: 11px 16px; font-size: 0.88rem; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 8px rgba(22,163,74,0.28); width: 100%;">
+                        🤖 Android ऐप इंस्टॉल करें (1-Click)
+                    </button>
+                    <button id="iosInstallBtn" type="button" style="background: #144272; color: #ffffff; border: none; padding: 11px 16px; font-size: 0.88rem; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 8px rgba(20,66,114,0.25); width: 100%;">
+                        🍎 iPhone / iPad ऐप इंस्टॉल करें
+                    </button>
+                    <div id="pwaInstallHint" style="font-size: 0.75rem; color: #475569; line-height: 1.4;">
+                        100% निःशुल्क • बिना Play Store / App Store के सीधे फोन में इंस्टॉल करें
+                    </div>
                 </div>
             </div>
         </section>
@@ -192,6 +198,39 @@
         }
         updateOutsideLeftClock();
         setInterval(updateOutsideLeftClock, 1000);
+    </script>
+    <script>
+        let deferredPrompt;
+        const androidBtn = document.getElementById('androidInstallBtn');
+        const iosBtn = document.getElementById('iosInstallBtn');
+        const installHint = document.getElementById('pwaInstallHint');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (androidBtn) androidBtn.style.background = '#15803d';
+        });
+
+        if (androidBtn) {
+            androidBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted' && installHint) {
+                        installHint.innerHTML = '✅ <strong>Android ऐप इंस्टॉल हो रहा है!</strong> अपनी होम स्क्रीन देखें।';
+                    }
+                    deferredPrompt = null;
+                } else {
+                    alert('🤖 Android (Chrome) इंस्टॉल:\n\n1. ऊपर दाईं ओर ⋮ (3 डॉट्स) दबाएं।\n2. "Install app" या "Add to Home screen" चुनें।\n3. Install दबाएं — ऐप आपकी होम स्क्रीन पर जुड़ जाएगा।');
+                }
+            });
+        }
+
+        if (iosBtn) {
+            iosBtn.addEventListener('click', () => {
+                alert('🍎 iPhone / iPad (Safari) इंस्टॉल:\n\n1. नीचे दिए गए Share (⍐) बटन को दबाएं।\n2. नीचे स्क्रॉल करके "Add to Home Screen" चुनें।\n3. ऊपर दाईं ओर "Add" दबाएं — ग्राम पंचायत तुमौला ऐप होम स्क्रीन पर आ जाएगा।');
+            });
+        }
     </script>
 </body>
 </html>
