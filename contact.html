@@ -101,12 +101,10 @@
                     पोर्टल पर नई जानकारी जोड़ने, त्रुटि सुधार या तकनीकी सहायता हेतु नीचे संदेश भेजें:
                 </p>
 
-                <iframe name="hiddenConfirmFrame" id="hiddenConfirmFrame" style="display: none;"></iframe>
-
-                <form id="adminFeedbackForm" action="https://formsubmit.co/admin@tumaulagrampanchayat.in" method="POST" target="hiddenConfirmFrame" style="display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto;">
-                    <input type="hidden" name="_subject" value="Gram Panchayat Tumaula Portal - New Feedback" />
-                    <input type="hidden" name="_captcha" value="false" />
-                    <input type="hidden" name="_template" value="table" />
+                <form id="adminFeedbackForm" style="display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto;">
+                    <input type="hidden" name="access_key" value="3c4247a1-693b-4468-b0c5-a224a7154bc1" />
+                    <input type="hidden" name="subject" value="Gram Panchayat Tumaula Portal - New Feedback" />
+                    <input type="hidden" name="from_name" value="Gram Panchayat Tumaula Website" />
                     <div>
                         <label for="senderName" style="display: block; font-size: 0.88rem; font-weight: 600; color: #1e293b; margin-bottom: 4px;">आपका नाम (Your Name) *</label>
                         <input type="text" id="senderName" name="name" required placeholder="अपना पूरा नाम लिखें" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box;" />
@@ -122,9 +120,7 @@
                     <button type="submit" id="adminSubmitBtn" class="call-btn" style="background-color: #144272; border: none; cursor: pointer; width: 100%; text-align: center; margin-top: 6px;">
                         ✉️ संदेश भेजें (Send Message)
                     </button>
-                    <div id="adminFormStatus" style="display: none; padding: 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-align: center; margin-top: 6px; background-color: #dcfce7; color: #14532d; border: 1px solid #86efac;">
-                        ✅ आपका संदेश सफलतापूर्वक भेज दिया गया है! धन्यवाद।
-                    </div>
+                    <div id="adminFormStatus" style="display: none; padding: 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-align: center; margin-top: 6px;"></div>
                 </form>
 
                 <p style="margin: 14px 0 0 0; font-size: 0.85rem; color: #64748b; text-align: center;">
@@ -146,15 +142,42 @@
         const formStatus = document.getElementById('adminFormStatus');
 
         if (feedbackForm) {
-            feedbackForm.addEventListener('submit', () => {
+            feedbackForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
                 submitBtn.disabled = true;
                 submitBtn.textContent = '⏳ भेजा जा रहा है... (Sending...)';
-                setTimeout(() => {
-                    feedbackForm.reset();
+                formStatus.style.display = 'none';
+
+                const formData = new FormData(feedbackForm);
+                const json = JSON.stringify(Object.fromEntries(formData));
+
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: json
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        feedbackForm.reset();
+                        formStatus.style.display = 'block';
+                        formStatus.style.backgroundColor = '#dcfce7';
+                        formStatus.style.color = '#14532d';
+                        formStatus.style.border = '1px solid #86efac';
+                        formStatus.textContent = '✅ आपका संदेश सफलतापूर्वक भेज दिया गया है! धन्यवाद।';
+                    } else {
+                        throw new Error(result.message || 'Failed');
+                    }
+                } catch (err) {
+                    formStatus.style.display = 'block';
+                    formStatus.style.backgroundColor = '#fee2e2';
+                    formStatus.style.color = '#991b1b';
+                    formStatus.style.border = '1px solid #fca5a5';
+                    formStatus.textContent = '❌ संदेश भेजने में त्रुटि हुई। कृपया पुनः प्रयास करें।';
+                } finally {
                     submitBtn.disabled = false;
                     submitBtn.textContent = '✉️ संदेश भेजें (Send Message)';
-                    formStatus.style.display = 'block';
-                }, 1200);
+                }
             });
         }
     </script>
