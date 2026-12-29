@@ -150,7 +150,7 @@
             </p>
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px;">
                 <div style="background: #ffffff; padding: 10px; border-radius: 10px; border: 2px solid #16a34a; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                    <img src="images/qr-app.png" alt="ग्राम पंचायत तुमौला QR Scanner (Android & iOS)" style="width: 140px; height: 140px; display: block;" />
+                    <img id="qrCodeImg" src="images/qr-app.png" alt="ग्राम पंचायत तुमौला QR Scanner (Android & iOS)" title="Tap to Install App" style="width: 140px; height: 140px; display: block; cursor: pointer;" />
                     <div style="font-size: 0.72rem; font-weight: 700; color: #144272; margin-top: 6px;">Android & iPhone Scanner</div>
                 </div>
                 <div style="max-width: 290px; width: 100%; display: flex; flex-direction: column; gap: 10px;">
@@ -203,34 +203,44 @@
         let deferredPrompt;
         const androidBtn = document.getElementById('androidInstallBtn');
         const iosBtn = document.getElementById('iosInstallBtn');
+        const qrImg = document.getElementById('qrCodeImg');
         const installHint = document.getElementById('pwaInstallHint');
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const fromQR = new URLSearchParams(window.location.search).get('install') === '1';
+
+        async function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted' && installHint) {
+                    installHint.innerHTML = '✅ <strong>ऐप इंस्टॉल हो रहा है!</strong> अपनी होम स्क्रीन देखें।';
+                }
+                deferredPrompt = null;
+            } else if (isIOS) {
+                alert('🍎 iPhone / iPad पर ऐप इंस्टॉल करें:\n\n1. नीचे Safari में Share (⍐) बटन दबाएं।\n2. नीचे स्क्रॉल करके "Add to Home Screen" चुनें।\n3. ऊपर दाईं ओर "Add" दबाएं — ऐप होम स्क्रीन पर आ जाएगा।');
+            } else {
+                alert('🤖 Android (Chrome) पर ऐप इंस्टॉल करें:\n\n1. ऊपर दाईं ओर ⋮ (3 डॉट्स) दबाएं।\n2. "Install app" या "Add to Home screen" चुनें।\n3. Install दबाएं — ऐप आपकी होम स्क्रीन पर जुड़ जाएगा।');
+            }
+        }
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
             if (androidBtn) androidBtn.style.background = '#15803d';
+            if (fromQR) {
+                setTimeout(() => { triggerInstall(); }, 600);
+            }
         });
 
-        if (androidBtn) {
-            androidBtn.addEventListener('click', async () => {
-                if (deferredPrompt) {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted' && installHint) {
-                        installHint.innerHTML = '✅ <strong>Android ऐप इंस्टॉल हो रहा है!</strong> अपनी होम स्क्रीन देखें।';
-                    }
-                    deferredPrompt = null;
-                } else {
-                    alert('🤖 Android (Chrome) इंस्टॉल:\n\n1. ऊपर दाईं ओर ⋮ (3 डॉट्स) दबाएं।\n2. "Install app" या "Add to Home screen" चुनें।\n3. Install दबाएं — ऐप आपकी होम स्क्रीन पर जुड़ जाएगा।');
-                }
+        if (fromQR && isIOS) {
+            window.addEventListener('load', () => {
+                setTimeout(() => { triggerInstall(); }, 800);
             });
         }
 
-        if (iosBtn) {
-            iosBtn.addEventListener('click', () => {
-                alert('🍎 iPhone / iPad (Safari) इंस्टॉल:\n\n1. नीचे दिए गए Share (⍐) बटन को दबाएं।\n2. नीचे स्क्रॉल करके "Add to Home Screen" चुनें।\n3. ऊपर दाईं ओर "Add" दबाएं — ग्राम पंचायत तुमौला ऐप होम स्क्रीन पर आ जाएगा।');
-            });
-        }
+        if (androidBtn) androidBtn.addEventListener('click', triggerInstall);
+        if (iosBtn) iosBtn.addEventListener('click', triggerInstall);
+        if (qrImg) qrImg.addEventListener('click', triggerInstall);
     </script>
 </body>
 </html>
