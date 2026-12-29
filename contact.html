@@ -95,16 +95,34 @@
                 <a href="tel:+917017702920" class="call-btn">📞 अभी कॉल करें (+91-7017702920)</a>
             </div>
 
-            <div class="contact-box" style="margin-top: 24px; border-top: 4px solid #144272;">
-                <h3 style="margin-bottom: 6px; color: #144272;">🌐 वेबसाइट तकनीकी सहायता एवं सुझाव (Portal Admin)</h3>
-                <p style="margin: 6px 0; color: #475569; font-size: 0.95rem;">
-                    पोर्टल पर नई जानकारी जोड़ने, त्रुटि सुधार या तकनीकी सहायता हेतु संपर्क करें:
+            <div class="contact-box" style="margin-top: 24px; border-top: 4px solid #144272; text-align: left;">
+                <h3 style="margin-bottom: 6px; color: #144272; text-align: center;">🌐 वेबसाइट तकनीकी सहायता एवं सुझाव (Portal Admin)</h3>
+                <p style="margin: 6px 0 16px 0; color: #475569; font-size: 0.95rem; text-align: center;">
+                    पोर्टल पर नई जानकारी जोड़ने, त्रुटि सुधार या तकनीकी सहायता हेतु नीचे संदेश भेजें:
                 </p>
-                <p style="margin: 10px 0; font-size: 1.05rem; word-break: break-all;">
-                    <strong>आधिकारिक ईमेल (Admin Email):</strong> 
-                    <a href="mailto:admin@tumaulagrampanchayat.in" style="color: #144272; font-weight: 700; text-decoration: underline;">admin@tumaulagrampanchayat.in</a>
+
+                <form id="adminFeedbackForm" style="display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto;">
+                    <div>
+                        <label for="senderName" style="display: block; font-size: 0.88rem; font-weight: 600; color: #1e293b; margin-bottom: 4px;">आपका नाम (Your Name) *</label>
+                        <input type="text" id="senderName" name="name" required placeholder="अपना पूरा नाम लिखें" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box;" />
+                    </div>
+                    <div>
+                        <label for="senderContact" style="display: block; font-size: 0.88rem; font-weight: 600; color: #1e293b; margin-bottom: 4px;">मोबाइल नंबर या ईमेल (Mobile / Email) *</label>
+                        <input type="text" id="senderContact" name="contact" required placeholder="मोबाइल नंबर या ईमेल लिखें" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box;" />
+                    </div>
+                    <div>
+                        <label for="senderMessage" style="display: block; font-size: 0.88rem; font-weight: 600; color: #1e293b; margin-bottom: 4px;">संदेश / सुझाव (Message) *</label>
+                        <textarea id="senderMessage" name="message" rows="4" required placeholder="अपना संदेश या सुझाव यहाँ लिखें..." style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box; font-family: inherit;"></textarea>
+                    </div>
+                    <button type="submit" id="adminSubmitBtn" class="call-btn" style="background-color: #144272; border: none; cursor: pointer; width: 100%; text-align: center; margin-top: 6px;">
+                        ✉️ संदेश भेजें (Send Message)
+                    </button>
+                    <div id="adminFormStatus" style="display: none; padding: 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-align: center; margin-top: 6px;"></div>
+                </form>
+
+                <p style="margin: 14px 0 0 0; font-size: 0.85rem; color: #64748b; text-align: center;">
+                    आधिकारिक ईमेल: <strong>admin@tumaulagrampanchayat.in</strong>
                 </p>
-                <a href="mailto:admin@tumaulagrampanchayat.in?subject=Gram%20Panchayat%20Tumaula%20Website%20Feedback" class="call-btn" style="background-color: #144272;">✉️ ईमेल भेजें (Send Email)</a>
             </div>
         </section>
     </main>
@@ -112,6 +130,52 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+    <script>
+        const feedbackForm = document.getElementById('adminFeedbackForm');
+        const submitBtn = document.getElementById('adminSubmitBtn');
+        const formStatus = document.getElementById('adminFormStatus');
+
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.textContent = '⏳ भेजा जा रहा है... (Sending...)';
+                formStatus.style.display = 'none';
+
+                const formData = new FormData(feedbackForm);
+                formData.append('_subject', 'Gram Panchayat Tumaula Portal - New Feedback');
+                formData.append('_captcha', 'false');
+
+                try {
+                    const response = await fetch('https://formsubmit.co', {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
+                    });
+                    const result = await response.json();
+                    if (response.ok) {
+                        feedbackForm.reset();
+                        formStatus.style.display = 'block';
+                        formStatus.style.backgroundColor = '#dcfce7';
+                        formStatus.style.color = '#14532d';
+                        formStatus.style.border = '1px solid #86efac';
+                        formStatus.textContent = '✅ आपका संदेश सफलतापूर्वक भेज दिया गया है! धन्यवाद।';
+                    } else {
+                        throw new Error(result.message || 'Submission failed');
+                    }
+                } catch (err) {
+                    formStatus.style.display = 'block';
+                    formStatus.style.backgroundColor = '#fee2e2';
+                    formStatus.style.color = '#991b1b';
+                    formStatus.style.border = '1px solid #fca5a5';
+                    formStatus.textContent = '❌ संदेश भेजने में त्रुटि हुई। कृपया पुनः प्रयास करें या admin@tumaulagrampanchayat.in पर ईमेल करें।';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '✉️ संदेश भेजें (Send Message)';
+                }
             });
         }
     </script>
