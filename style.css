@@ -26,7 +26,6 @@ body {
     margin: 0 auto;
     padding: 0 12px;
     display: flex;
-    justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
 }
@@ -57,16 +56,16 @@ body {
 
 .nav-links {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
+    margin: 0 auto;
     flex-wrap: nowrap;
 }
 
 .nav-links a {
     color: #ffffff;
     text-decoration: none;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 500;
     white-space: nowrap;
     transition: opacity 0.2s;
@@ -83,14 +82,13 @@ body {
     font-weight: bold;
 }
 
-/* iPad और टैबलेट स्क्रीन के लिए नेविगेशन बार सुधार */
+/* iPad और टैबलेट स्क्रीन के लिए सुधार */
 @media (max-width: 1180px) {
-    .nav-container, .nav-links {
-        justify-content: flex-start;
-        gap: 14px;
+    .nav-links {
+        gap: 10px;
     }
     .nav-links a {
-        font-size: 0.92rem;
+        font-size: 0.85rem;
     }
 }
 
